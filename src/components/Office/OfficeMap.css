@@ -1,0 +1,32 @@
+.office-map {
+  margin: 0;
+}
+
+.office-map__frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border: var(--edge) solid var(--ink);
+  background: var(--sheet);
+  box-shadow: var(--lift) var(--lift) 0 var(--ink);
+  overflow: hidden;
+}
+
+.office-map__iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.office-map__caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  margin-top: 0.9rem;
+}
+
+.office-map__caption a {
+  font-weight: 600;
+}

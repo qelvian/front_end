@@ -1,0 +1,42 @@
+.quotes__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 3rem 2rem;
+  margin-top: 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.quote:nth-child(even) {
+  margin-top: 2.5rem;
+}
+
+/* A cut-paper speech shape: a sheet with a triangular tail */
+.quote__bubble {
+  position: relative;
+  margin: 0 0 2rem;
+  padding: 1.75rem;
+  border: var(--edge) solid var(--ink);
+  border-radius: 2.5rem 2.5rem 2.5rem 0;
+  background: var(--sheet);
+  box-shadow: 6px 6px 0 var(--ink);
+  font-size: var(--step-2);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.quote__bubble::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: calc(var(--edge) * -1);
+  width: 2.5rem;
+  height: 1.8rem;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.quote figcaption {
+  display: grid;
+  margin-left: 3.5rem;
+}

@@ -1,0 +1,67 @@
+.newsletter {
+  max-width: 30rem;
+}
+
+.newsletter__label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.newsletter__row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.newsletter input[type='email'] {
+  flex: 1 1 14rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: var(--edge) solid var(--paper);
+  background: var(--sheet);
+  color: var(--ink);
+}
+
+.newsletter input::placeholder {
+  color: var(--ink-muted);
+}
+
+.newsletter input[aria-invalid='true'] {
+  border-color: var(--amber);
+}
+
+.newsletter__consent {
+  margin-top: 0.75rem;
+  font-size: var(--step-small);
+  color: var(--paper-muted);
+}
+
+.newsletter__status:empty {
+  display: none;
+}
+
+.newsletter__status {
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--mint);
+}
+
+.newsletter__status.is-error {
+  background: var(--amber);
+}
+
+/* Honeypot: off screen for people, still in the form for bots */
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

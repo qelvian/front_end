@@ -1,0 +1,51 @@
+/* Brand colours. Every other colour on the site is mixed from these four. */
+:root {
+  --raspberry: #A62349;
+  --amber: #D07000;
+  --rust: #C55300;
+  --mint: #96E5D1;
+
+  /* Dark plum ink for text and the dark bands. 38% raspberry (about 15% lightness) is the
+     lightest mix that still passes 4.5:1 for small text on amber. */
+  --ink: color-mix(in srgb, var(--raspberry) 38%, black);
+  /* Warm paper: a pale mint tint warmed with a touch of amber */
+  --paper: color-mix(in srgb, color-mix(in srgb, var(--mint) 16%, white) 89%, var(--amber));
+  --sheet: color-mix(in srgb, var(--paper) 35%, white);
+
+  --ink-muted: color-mix(in srgb, var(--ink) 76%, var(--paper));
+  --ink-soft: color-mix(in srgb, var(--ink) 18%, var(--paper));
+  --paper-muted: color-mix(in srgb, var(--paper) 82%, var(--ink));
+
+  /* Tints for faded shapes and quiet fills */
+  --amber-tint: color-mix(in srgb, var(--amber) 30%, var(--paper));
+  --mint-tint: color-mix(in srgb, var(--mint) 45%, var(--paper));
+  --ink-tint: color-mix(in srgb, var(--ink) 30%, var(--paper));
+  --mint-deep: color-mix(in srgb, var(--mint) 72%, var(--ink));
+
+  /* Focus rings */
+  --focus: var(--ink);
+  --focus-on-dark: var(--mint);
+
+  /* Type */
+  --font-display: 'Bricolage Grotesque', 'Arial Narrow', sans-serif;
+  --font-body: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  --step-hero: clamp(2.6rem, 7vw, 6.5rem);
+  --step-title: clamp(2rem, 4.5vw, 4rem);
+  --step-3: clamp(1.5rem, 2.4vw, 2.1rem);
+  --step-2: clamp(1.25rem, 1.6vw, 1.45rem);
+  --step-1: 1.125rem;
+  --step-0: 1rem;
+  --step-small: 0.875rem;
+
+  /* Space and paper */
+  --gutter: clamp(1.1rem, 4vw, 3.5rem);
+  --max: 1280px;
+  --header-h: 4.5rem;
+  --edge: 3px;
+  --lift: 6px;
+  --lift-hover: 10px;
+  --speed: 200ms;
+  --overshoot: cubic-bezier(0.34, 1.45, 0.6, 1);
+}

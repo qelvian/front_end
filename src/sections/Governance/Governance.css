@@ -1,0 +1,207 @@
+.gov {
+  z-index: 1;
+}
+
+.gov__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.gov__nest {
+  --from-r: -6deg;
+}
+
+.gov__nest svg {
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+}
+
+.gov__nest-label {
+  fill: var(--ink);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.gov__nest-label--light {
+  fill: var(--paper);
+}
+
+.gov__nest figcaption {
+  margin-top: 1rem;
+  max-width: 24rem;
+  font-weight: 600;
+}
+
+.gov__lines {
+  position: relative;
+}
+
+/* A giant cut-out numeral sitting behind the text */
+.gov__giant {
+  position: absolute;
+  top: 50%;
+  right: -1rem;
+  z-index: 0;
+  font-family: var(--font-display);
+  font-size: clamp(12rem, 28vw, 26rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 4px var(--rust);
+  transform: translateY(-50%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.gov__lines ul {
+  position: relative;
+  display: grid;
+  gap: 1.4rem;
+  padding: 0;
+  list-style: none;
+  font-size: var(--step-2);
+  line-height: 1.35;
+}
+
+.gov__lines strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  font-weight: 800;
+  font-stretch: 85%;
+  line-height: 1.05;
+}
+
+.gov__history {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.gov__history-title {
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.gov__history-title .label {
+  margin-right: 0.5rem;
+  padding: 0.1rem 0.45rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* The history ribbon: a raspberry band with paper tags hanging from it */
+.gov__ribbon {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 2.4rem 0 0;
+  list-style: none;
+}
+
+.gov__ribbon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -1rem;
+  right: -1rem;
+  height: 1.4rem;
+  border: var(--edge) solid var(--ink);
+  border-radius: 2rem;
+  background: var(--raspberry);
+  rotate: -0.6deg;
+}
+
+.gov__event {
+  position: relative;
+  display: grid;
+  gap: 0.4rem;
+  padding: 1rem 1.1rem;
+  border: var(--edge) solid var(--ink);
+  background: var(--paper);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.gov__event:nth-child(2) {
+  rotate: 1.2deg;
+  margin-top: 0.8rem;
+}
+
+.gov__event:nth-child(3) {
+  rotate: -1deg;
+}
+
+/* A string from the ribbon to each tag */
+.gov__event::before {
+  content: '';
+  position: absolute;
+  top: -1.6rem;
+  left: 1.5rem;
+  width: var(--edge);
+  height: 1.6rem;
+  background: var(--ink);
+}
+
+.gov__when {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.gov__link {
+  font-style: normal;
+  font-weight: 600;
+  background: var(--mint);
+  padding: 0 0.2rem;
+}
+
+.gov__event[data-action='removed'] .gov__link {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  background: var(--amber-tint);
+}
+
+@media (max-width: 860px) {
+  /* Stacked, the text would run across the numeral; the badge already says 04. */
+  .gov__giant {
+    display: none;
+  }
+
+  .gov__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gov__ribbon {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gov__ribbon::before {
+    left: 1.5rem;
+    right: auto;
+    top: 0;
+    bottom: 0;
+    width: 1.2rem;
+    height: auto;
+    rotate: none;
+  }
+
+  .gov__event {
+    margin-left: 3.5rem;
+  }
+
+  .gov__event::before {
+    top: 1.2rem;
+    left: -2.2rem;
+    width: 2.2rem;
+    height: var(--edge);
+  }
+
+  .gov__event:nth-child(2) {
+    margin-top: 0;
+  }
+}

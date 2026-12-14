@@ -1,0 +1,48 @@
+.trace {
+  z-index: 1;
+}
+
+.trace__grid {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.trace__intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+}
+
+.trace__intro .section-head {
+  margin-bottom: 0;
+}
+
+/* Rust passes only for large text, so the lede is set large and bold */
+.trace__lede {
+  max-width: 26rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.3vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.trace__sheet {
+  position: relative;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  padding-top: clamp(2rem, 4vw, 2.75rem);
+  background: var(--sheet);
+  color: var(--ink);
+  --focus: var(--ink);
+}
+
+.trace__sample {
+  position: absolute;
+  top: -1.1rem;
+  left: 1.5rem;
+  padding: 0.3rem 0.7rem;
+  border: var(--edge) solid var(--ink);
+  background: var(--amber);
+  transform: rotate(-3deg);
+}

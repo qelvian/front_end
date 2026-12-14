@@ -1,0 +1,411 @@
+/* Qelvian Nexus X.1 product page */
+
+/* Lists here draw their own markers */
+.record__links,
+.record__history,
+.record__parts,
+.product-not__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Page head */
+.product-head {
+  padding-top: calc(var(--header-h) + clamp(3rem, 7vw, 5.5rem));
+  padding-bottom: clamp(4rem, 8vw, 6rem);
+}
+
+.product-head__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.product-head__eyebrow {
+  color: var(--mint);
+  margin-bottom: 1rem;
+}
+
+.product-head__title {
+  font-size: var(--step-hero);
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.5rem;
+}
+
+.product-head__lede {
+  max-width: 38rem;
+}
+
+.product-head__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+/* Five cut-out record shapes, scattered on the band */
+.product-head__shapes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  justify-items: center;
+  align-items: end;
+}
+
+.product-head__shapes .entity-icon {
+  width: 100%;
+  max-width: 7.5rem;
+  height: auto;
+}
+
+.product-head__shapes .entity-icon:nth-child(1) {
+  rotate: -6deg;
+}
+
+.product-head__shapes .entity-icon:nth-child(2) {
+  rotate: 8deg;
+  translate: 0 1.5rem;
+}
+
+.product-head__shapes .entity-icon:nth-child(3) {
+  rotate: -3deg;
+}
+
+.product-head__shapes .entity-icon:nth-child(4) {
+  grid-column: 1 / span 2;
+  rotate: 4deg;
+  max-width: 9rem;
+}
+
+.product-head__shapes .entity-icon:nth-child(5) {
+  rotate: -9deg;
+  translate: 0 -1rem;
+}
+
+/* The moved "What Nexus X.1 keeps" section sits under an arch, not the home hero's atlas */
+.product-head + .keeps {
+  padding-top: clamp(6rem, 10vw, 8rem);
+}
+
+/* Inside one record */
+.record__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.record__head {
+  grid-column: 1 / -1;
+}
+
+.record__sheet {
+  grid-column: 1 / span 7;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  rotate: -0.6deg;
+}
+
+.record__sample {
+  margin-bottom: 1.25rem;
+  font-size: var(--step-small);
+}
+
+.record__sample .label {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  margin-right: 0.4rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.record__top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: var(--edge) solid var(--ink);
+}
+
+.record__name {
+  font-size: var(--step-3);
+  font-stretch: 85%;
+  line-height: 1.05;
+}
+
+.record__type {
+  font-family: var(--font-mono);
+  font-size: var(--step-small);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.record__fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.record__fields div {
+  padding: 0.6rem 0.75rem;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+}
+
+.record__fields dt,
+.record__part {
+  font-family: var(--font-mono);
+  font-size: var(--step-small);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.record__fields dd {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.record__part {
+  margin: 1.25rem 0 0.6rem;
+}
+
+.record__links {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.record__links li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--mint-tint);
+}
+
+.record__swatch {
+  flex: none;
+  width: 1.6rem;
+  height: 0.7rem;
+  border: 2px solid var(--ink);
+  border-radius: 1rem;
+}
+
+.record__swatch--owns {
+  background: var(--raspberry);
+}
+
+.record__swatch--reports {
+  background: var(--mint);
+}
+
+.record__swatch--supplies {
+  background: var(--rust);
+}
+
+.record__swatch--documents {
+  background: var(--amber);
+}
+
+.record__history {
+  display: grid;
+  gap: 0.4rem;
+  padding-left: 1rem;
+  border-left: var(--edge) solid var(--raspberry);
+}
+
+.record__history li {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.record__when {
+  font-family: var(--font-mono);
+  font-size: var(--step-small);
+}
+
+/* The four parts, numbered beside the sheet */
+.record__parts {
+  grid-column: 9 / -1;
+  display: grid;
+  gap: 1.5rem;
+  counter-reset: part;
+  padding-top: 1rem;
+}
+
+.record__parts li {
+  position: relative;
+  padding-left: 3.25rem;
+  counter-increment: part;
+}
+
+.record__parts li::before {
+  content: counter(part);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: var(--edge) solid var(--ink);
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.record__parts h3 {
+  font-size: var(--step-2);
+  font-stretch: 88%;
+  margin-bottom: 0.25rem;
+}
+
+/* Who can see and change what: three strips, stepping in */
+.product-access__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.product-access__rows {
+  display: grid;
+  gap: 1rem;
+}
+
+.product-access__row {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border: var(--edge) solid var(--ink);
+  background: var(--sheet);
+  box-shadow: var(--lift) var(--lift) 0 var(--ink);
+}
+
+.product-access__row .label {
+  flex: none;
+  min-width: 4.5rem;
+  padding: 0.15rem 0.5rem;
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+}
+
+.product-access__row--edit {
+  margin-left: clamp(1rem, 4vw, 3rem);
+  background: var(--mint);
+}
+
+.product-access__row--relate {
+  margin-left: clamp(2rem, 8vw, 6rem);
+}
+
+/* What Nexus X.1 does not do */
+.product-not__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.product-not__list {
+  display: grid;
+  gap: 1rem;
+}
+
+.product-not__list li {
+  position: relative;
+  padding: 0.9rem 1rem 0.9rem 3rem;
+  border: var(--edge) solid var(--ink);
+  background: var(--sheet);
+  font-size: var(--step-1);
+}
+
+.product-not__list li::before {
+  content: '\00D7';
+  position: absolute;
+  left: 0.9rem;
+  top: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--raspberry);
+}
+
+.product-not__list li:nth-child(even) {
+  rotate: 0.8deg;
+}
+
+.product-not__list li:nth-child(odd) {
+  rotate: -0.5deg;
+}
+
+.product-not__built {
+  grid-column: 2;
+  font-weight: 600;
+}
+
+/* Closing call */
+.product-next__inner > * {
+  max-width: 46rem;
+}
+
+.product-next__inner .lede {
+  margin-top: 1rem;
+}
+
+@media (max-width: 900px) {
+  .product-head__grid,
+  .product-access__grid,
+  .product-not__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product-head__shapes {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+  }
+
+  .product-head__shapes .entity-icon:nth-child(4) {
+    grid-column: auto;
+  }
+
+  .product-head__shapes .entity-icon:nth-child(2),
+  .product-head__shapes .entity-icon:nth-child(5) {
+    translate: none;
+  }
+
+  .record__sheet,
+  .record__parts {
+    grid-column: 1 / -1;
+  }
+
+  .product-not__built {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .record__fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product-access__row {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .product-access__row--edit,
+  .product-access__row--relate {
+    margin-left: 0;
+  }
+}

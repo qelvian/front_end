@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.build/
+.deploy.env
+.deploy-manifest*.json
+.env
+.env.*
+!.deploy.env.example
+storage/
+test-results/
+playwright-report/
+tests/.tmp/
+docs/lighthouse/*.json
+tests/.serve.log
+*.log

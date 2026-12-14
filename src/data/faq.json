@@ -1,0 +1,47 @@
+[
+  {
+    "id": "what",
+    "question": "What does Qelvian do, and what does it not do?",
+    "answer": "Qelvian helps teams register business entities, manage relationships, organize information and explore connected records. Automated data ingestion and production-grade AI search are not included in the initial release."
+  },
+  {
+    "id": "data-in",
+    "question": "How does our information get into Qelvian?",
+    "answer": "Your team enters information manually. Authorized users can register entities, add relationships and maintain records within the platform."
+  },
+  {
+    "id": "search",
+    "question": "Does Qelvian have semantic or AI search?",
+    "answer": "The initial version supports keyword searches using entity names, categories, tags and metadata. Production-grade semantic AI search is not included."
+  },
+  {
+    "id": "sync",
+    "question": "Will it sync with our other systems?",
+    "answer": "No. External system synchronization and automated enterprise-wide data ingestion are not included in the initial release."
+  },
+  {
+    "id": "graph",
+    "question": "What does the graph show?",
+    "answer": "The graph displays registered entities and their relationships, allowing users to explore connected records and understand how information is linked."
+  },
+  {
+    "id": "access",
+    "question": "Who can see and change what?",
+    "answer": "Role-based permissions control who can view records, edit information and manage relationships."
+  },
+  {
+    "id": "history",
+    "question": "Can we see who changed a relationship?",
+    "answer": "Yes. Qelvian keeps activity logs and a modification history for relationships, so you can see what changed, when, and by whom."
+  },
+  {
+    "id": "plans",
+    "question": "How much does Qelvian cost?",
+    "answer": "Starter is $99 per month and Professional is $199 per month. Enterprise pricing is custom. Tell us roughly how many entities, relationships and users you expect, and we confirm the plan with you during onboarding."
+  },
+  {
+    "id": "contact",
+    "question": "How do we get in touch?",
+    "answer": "Use the contact form on this page, email info@qelvian.net, or call either of our offices in Colombo and San Francisco. The numbers are listed in the contact section and at the foot of every page."
+  }
+]

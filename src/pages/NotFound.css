@@ -1,0 +1,28 @@
+.not-found {
+  min-height: 80vh;
+  padding-top: calc(var(--header-h) + clamp(3rem, 8vw, 6rem));
+}
+
+.not-found__shapes {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.not-found__shapes .shape-badge:nth-child(2) {
+  transform: rotate(-8deg) translateY(10px);
+}
+
+.not-found__title {
+  font-size: var(--step-hero);
+  font-stretch: 78%;
+  max-width: 14ch;
+  margin-bottom: 1.25rem;
+}
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}

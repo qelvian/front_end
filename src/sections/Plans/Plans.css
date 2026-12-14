@@ -1,0 +1,165 @@
+.plans__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.plans__switch {
+  display: inline-flex;
+  border: var(--edge) solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.plans__switch button {
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  border: 0;
+  background: var(--paper);
+  font-weight: 700;
+}
+
+.plans__switch button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Columns share rows through subgrid, so each row lines up across the three plans */
+.plans__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(5, auto);
+  gap: 0 clamp(1.25rem, 3vw, 2.5rem);
+  padding-top: 5rem;
+}
+
+.plan {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  gap: 1rem;
+  padding: 0 clamp(1.1rem, 2vw, 1.6rem) clamp(1.4rem, 3vw, 2rem);
+  border: var(--edge) solid var(--ink);
+  border-top: 0;
+  background: var(--sheet);
+  /* The second shadow fills the strip where the tab's shadow meets this one */
+  box-shadow:
+    var(--lift) var(--lift) 0 var(--ink),
+    var(--lift) 0 0 var(--ink);
+}
+
+/* Each column rises to its own height above the shared rows */
+.plan::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--edge) * -1);
+  right: calc(var(--edge) * -1);
+  bottom: calc(100% - 1px); /* overlap by a pixel so no seam shows */
+  height: calc(var(--rise) + 1px);
+  border: var(--edge) solid var(--ink);
+  border-bottom: 0;
+  background: inherit;
+  /* Shadow to the right only: one falling below the tab would cross the plan name */
+  box-shadow: var(--lift) 0 0 var(--ink);
+  z-index: -1;
+}
+
+.plan--1 {
+  --rise: 1.5rem;
+}
+
+.plan--2 {
+  --rise: 4.5rem;
+  background: var(--mint);
+}
+
+.plan--3 {
+  --rise: 3rem;
+}
+
+.plan__top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: calc(var(--rise) * -1 + 0.5rem);
+}
+
+.plan__icon {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  padding: 0.3rem;
+  border: 2px solid var(--ink);
+  background: var(--sheet);
+}
+
+.plan__name {
+  font-size: var(--step-3);
+  font-stretch: 85%;
+}
+
+.plan__summary {
+  font-size: 1rem;
+}
+
+.plan__price {
+  align-self: start;
+  padding: 0.4rem 0.7rem;
+  border: 2px solid var(--ink);
+  background: var(--amber);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+}
+
+.plan__rows {
+  display: grid;
+  gap: 0;
+}
+
+.plan__row {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.6rem 0;
+  border-top: 2px dashed var(--ink-tint);
+}
+
+.plan__row dt {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+}
+
+.plan__row dd {
+  font-weight: 700;
+}
+
+.plan__cta {
+  align-self: end;
+  justify-self: start;
+}
+
+.plans__note {
+  margin-top: 2.5rem;
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .plans__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 6rem;
+  }
+
+  .plan {
+    grid-row: auto;
+    grid-template-rows: none;
+  }
+}

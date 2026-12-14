@@ -1,0 +1,37 @@
+{
+  "name": "Qelvian",
+  "url": "https://qelvian.net",
+  "description": "A web-based platform where your team records the entities in your organization, connects them with typed relationships and explores how they relate.",
+  "founder": "Mathivanan Yathushan",
+  "foundedDate": "2024-07-12",
+  "foundedLabel": "12 July 2024",
+  "email": "info@qelvian.net",
+  "openingHours": "",
+  "social": [],
+  "offices": [
+    {
+      "id": "lk",
+      "country": "Sri Lanka",
+      "legalName": "Qelvian Technologies (Private) Limited",
+      "street": "No. 39, Canal Row",
+      "locality": "Colombo 01",
+      "region": "",
+      "postalCode": "",
+      "countryName": "Sri Lanka",
+      "countryCode": "LK",
+      "phone": "+94 11 232 1824"
+    },
+    {
+      "id": "us",
+      "country": "United States",
+      "legalName": "Qelvian Technologies, Inc.",
+      "street": "580 California Street, 12th Floor",
+      "locality": "San Francisco",
+      "region": "CA",
+      "postalCode": "94104",
+      "countryName": "USA",
+      "countryCode": "US",
+      "phone": "+1 415-635-3500"
+    }
+  ]
+}

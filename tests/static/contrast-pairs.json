@@ -1,0 +1,29 @@
+{
+  "_note": "Every text or interface colour pair used on the site. size: small (4.5:1), large (3:1, 24px or 19px bold and up), ui (3:1, focus rings, borders, graphics).",
+  "pairs": [
+    { "fg": "ink", "bg": "paper", "size": "small", "where": "body text on paper bands" },
+    { "fg": "ink", "bg": "sheet", "size": "small", "where": "contact sheet, cards, panels" },
+    { "fg": "ink", "bg": "mint", "size": "small", "where": "mint bands, buttons, atlas labels" },
+    { "fg": "ink", "bg": "amber", "size": "small", "where": "governance band, stickers, price row" },
+    { "fg": "ink", "bg": "mint-tint", "size": "small", "where": "list rows, tracer labels" },
+    { "fg": "ink", "bg": "amber-tint", "size": "small", "where": "removed link in the history ribbon" },
+    { "fg": "ink-muted", "bg": "paper", "size": "small", "where": "placeholders, helper text" },
+    { "fg": "ink-muted", "bg": "sheet", "size": "small", "where": "form intro, office country label" },
+    { "fg": "ink-muted", "bg": "mint", "size": "small", "where": "plan row labels on the mint column" },
+    { "fg": "raspberry", "bg": "paper", "size": "small", "where": "field errors" },
+    { "fg": "raspberry", "bg": "sheet", "size": "small", "where": "panel links, scenario questions" },
+    { "fg": "raspberry", "bg": "mint", "size": "small", "where": "arch scenario question" },
+    { "fg": "paper", "bg": "raspberry", "size": "small", "where": "hero, FAQ band, menu sheet, buttons" },
+    { "fg": "mint", "bg": "raspberry", "size": "small", "where": "hero kicker" },
+    { "fg": "paper", "bg": "ink", "size": "small", "where": "footer, why section, labels on ink" },
+    { "fg": "paper-muted", "bg": "ink", "size": "small", "where": "footer and why section small print" },
+    { "fg": "mint", "bg": "ink", "size": "small", "where": "office names on ink" },
+    { "fg": "paper", "bg": "rust", "size": "large", "where": "section 03 title and lede only" },
+    { "fg": "ink", "bg": "rust", "size": "large", "where": "shape badge outline text on rust" },
+    { "fg": "ink", "bg": "paper", "size": "ui", "where": "focus ring on light bands" },
+    { "fg": "mint", "bg": "raspberry", "size": "ui", "where": "focus ring on raspberry" },
+    { "fg": "mint", "bg": "rust", "size": "ui", "where": "focus ring on rust" },
+    { "fg": "mint", "bg": "ink", "size": "ui", "where": "focus ring on plum" },
+    { "fg": "ink", "bg": "mint", "size": "ui", "where": "ribbon edges and shape outlines on the atlas disc" }
+  ]
+}

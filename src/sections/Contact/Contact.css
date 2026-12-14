@@ -1,0 +1,149 @@
+.contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.contact__founded {
+  display: inline-flex;
+  flex-direction: column;
+  padding: 0.8rem 1.2rem;
+  border: var(--edge) solid var(--ink);
+  background: var(--amber);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  box-shadow: 5px 5px 0 var(--ink);
+  rotate: -3deg;
+}
+
+.contact__story {
+  margin-top: 1.75rem;
+  max-width: 28rem;
+  font-size: var(--step-2);
+}
+
+.contact__email {
+  margin-top: 1rem;
+  font-size: var(--step-1);
+}
+
+.contact__email a {
+  font-weight: 600;
+}
+
+.contact__offices {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+/* Two paper tags with hard shadows that follow their cut outlines */
+.office-tag {
+  filter: drop-shadow(6px 6px 0 var(--ink));
+  max-width: 24rem;
+}
+
+.office-tag__paper {
+  position: relative;
+  padding: 1.25rem 1.5rem 1.25rem 3.2rem;
+  background: var(--sheet);
+  outline: var(--edge) solid var(--ink);
+  outline-offset: calc(var(--edge) * -1);
+}
+
+.office-tag--luggage .office-tag__paper {
+  clip-path: polygon(1.6rem 0, 100% 0, 100% 100%, 1.6rem 100%, 0 calc(100% - 1.6rem), 0 1.6rem);
+}
+
+/* The tag's punched hole */
+.office-tag--luggage .office-tag__paper::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: var(--edge) solid var(--ink);
+  border-radius: 50%;
+  background: var(--mint);
+  transform: translateY(-50%);
+}
+
+.office-tag--leaf {
+  margin-left: clamp(0rem, 5vw, 3rem);
+  rotate: 1.5deg;
+}
+
+.office-tag--leaf .office-tag__paper {
+  padding-left: 1.75rem;
+  border-radius: 3rem 0;
+  background: var(--paper);
+  outline: none;
+  border: var(--edge) solid var(--ink);
+}
+
+.office-tag__country {
+  margin-bottom: 0.3rem;
+  color: var(--ink-muted);
+}
+
+.office-tag .office__name {
+  font-size: 1.15rem;
+}
+
+.office-tag address {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.3rem;
+  font-style: normal;
+}
+
+.contact__sheet {
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  background: var(--sheet);
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+  box-shadow: 12px 12px 0 var(--ink);
+}
+
+.contact__form-title {
+  font-size: var(--step-title);
+  font-stretch: 80%;
+}
+
+.contact__form-intro {
+  margin: 0.75rem 0 1.75rem;
+  color: var(--ink-muted);
+}
+
+
+/* Office maps, side by side under the form */
+.contact__maps {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.contact__maps-title {
+  font-size: var(--step-3);
+  font-stretch: 85%;
+  margin-bottom: 1.25rem;
+}
+
+.contact__maps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+@media (max-width: 960px) {
+  .contact__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .contact__maps-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

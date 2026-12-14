@@ -1,0 +1,65 @@
+{
+  "organization": "Larkspur Group",
+  "relationshipTypes": [
+    { "id": "owns", "label": "owns", "colour": "raspberry" },
+    { "id": "reports", "label": "reports to", "colour": "mint" },
+    { "id": "supplies", "label": "supplies", "colour": "rust" },
+    { "id": "documents", "label": "documents", "colour": "amber" }
+  ],
+  "entities": [
+    { "id": "o1", "name": "Larkspur Group", "type": "organization", "category": "Head office", "tags": ["parent", "group"], "x": 380, "y": 368 },
+
+    { "id": "d1", "name": "Procurement", "type": "department", "category": "Operations", "tags": ["suppliers", "purchasing"], "x": 215, "y": 250 },
+    { "id": "d2", "name": "Product Engineering", "type": "department", "category": "Engineering", "tags": ["hardware", "software"], "x": 545, "y": 245 },
+    { "id": "d3", "name": "Legal", "type": "department", "category": "Governance", "tags": ["contracts", "policy"], "x": 590, "y": 445 },
+    { "id": "d4", "name": "Finance", "type": "department", "category": "Operations", "tags": ["billing", "budgets"], "x": 178, "y": 478 },
+    { "id": "d5", "name": "Customer Support", "type": "department", "category": "Service", "tags": ["helpdesk", "field"], "x": 428, "y": 572 },
+
+    { "id": "p1", "name": "Nadia K.", "type": "person", "category": "Staff", "tags": ["buyer"], "x": 92, "y": 300 },
+    { "id": "p2", "name": "Tomas R.", "type": "person", "category": "Staff", "tags": ["engineering lead"], "x": 660, "y": 168 },
+    { "id": "p3", "name": "Priya S.", "type": "person", "category": "Staff", "tags": ["counsel"], "x": 702, "y": 345 },
+    { "id": "p4", "name": "Ben O.", "type": "person", "category": "Staff", "tags": ["accounts"], "x": 108, "y": 585 },
+    { "id": "p5", "name": "Lena M.", "type": "person", "category": "Staff", "tags": ["support lead"], "x": 430, "y": 700 },
+
+    { "id": "pr1", "name": "Field Sensor Kit", "type": "product", "category": "Hardware", "tags": ["sensors", "field"], "x": 385, "y": 168 },
+    { "id": "pr2", "name": "Route Planner", "type": "product", "category": "Software", "tags": ["routing", "field"], "x": 640, "y": 575 },
+    { "id": "pr3", "name": "Billing Portal", "type": "product", "category": "Software", "tags": ["billing", "customers"], "x": 245, "y": 640 },
+
+    { "id": "doc1", "name": "Supplier Contract 2025", "type": "document", "category": "Contract", "tags": ["suppliers", "2025"], "x": 205, "y": 98 },
+    { "id": "doc2", "name": "Data Retention Policy", "type": "document", "category": "Policy", "tags": ["policy", "records"], "x": 318, "y": 472 },
+    { "id": "doc3", "name": "Sensor Kit Spec", "type": "document", "category": "Specification", "tags": ["sensors", "hardware"], "x": 545, "y": 88 },
+    { "id": "doc4", "name": "Support Runbook", "type": "document", "category": "Runbook", "tags": ["helpdesk", "routing"], "x": 590, "y": 688 },
+    { "id": "doc5", "name": "Travel Policy Draft", "type": "document", "category": "Policy", "tags": ["draft", "policy"], "x": 72, "y": 435 }
+  ],
+  "relationships": [
+    { "id": "r1", "from": "o1", "to": "d1", "type": "owns" },
+    { "id": "r2", "from": "o1", "to": "d2", "type": "owns" },
+    { "id": "r3", "from": "o1", "to": "d3", "type": "owns" },
+    { "id": "r4", "from": "o1", "to": "d4", "type": "owns" },
+    { "id": "r5", "from": "o1", "to": "d5", "type": "owns" },
+    { "id": "r6", "from": "d2", "to": "pr1", "type": "owns" },
+    { "id": "r7", "from": "d2", "to": "pr2", "type": "owns" },
+    { "id": "r8", "from": "d4", "to": "pr3", "type": "owns" },
+    { "id": "r9", "from": "d3", "to": "doc2", "type": "owns" },
+    { "id": "r10", "from": "d1", "to": "doc1", "type": "owns" },
+
+    { "id": "r11", "from": "p1", "to": "d1", "type": "reports" },
+    { "id": "r12", "from": "p2", "to": "d2", "type": "reports" },
+    { "id": "r13", "from": "p3", "to": "d3", "type": "reports" },
+    { "id": "r14", "from": "p4", "to": "d4", "type": "reports" },
+    { "id": "r15", "from": "p5", "to": "d5", "type": "reports" },
+    { "id": "r16", "from": "d1", "to": "d4", "type": "reports" },
+
+    { "id": "r17", "from": "d1", "to": "pr1", "type": "supplies" },
+    { "id": "r18", "from": "pr1", "to": "pr2", "type": "supplies" },
+    { "id": "r19", "from": "pr2", "to": "pr3", "type": "supplies" },
+    { "id": "r20", "from": "pr2", "to": "d5", "type": "supplies" },
+
+    { "id": "r21", "from": "doc1", "to": "pr1", "type": "documents" },
+    { "id": "r22", "from": "doc3", "to": "pr1", "type": "documents" },
+    { "id": "r23", "from": "doc2", "to": "pr3", "type": "documents" },
+    { "id": "r24", "from": "doc2", "to": "d4", "type": "documents" },
+    { "id": "r25", "from": "doc4", "to": "pr2", "type": "documents" },
+    { "id": "r26", "from": "doc4", "to": "d5", "type": "documents" }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "currency": "USD",
+  "note": "Plans are confirmed with you during onboarding.",
+  "rows": [
+    {
+      "key": "entities",
+      "label": "Managed entities"
+    },
+    {
+      "key": "relationships",
+      "label": "Relationships"
+    },
+    {
+      "key": "users",
+      "label": "Users"
+    },
+    {
+      "key": "enterprise",
+      "label": "Enterprise capabilities"
+    },
+    {
+      "key": "reporting",
+      "label": "Reporting"
+    },
+    {
+      "key": "graph",
+      "label": "Graph exploration"
+    }
+  ],
+  "plans": [
+    {
+      "id": "starter",
+      "name": "Starter",
+      "icon": "/icons/plan-starter.svg",
+      "summary": "For one team putting its first records and relationships in order.",
+      "price": null,
+      "priceMonthly": 99,
+      "priceYearly": null,
+      "values": {
+        "entities": null,
+        "relationships": null,
+        "users": null,
+        "enterprise": null,
+        "reporting": null,
+        "graph": null
+      }
+    },
+    {
+      "id": "professional",
+      "name": "Professional",
+      "icon": "/icons/plan-professional.svg",
+      "summary": "For several departments sharing one map of who owns what.",
+      "price": null,
+      "priceMonthly": 199,
+      "priceYearly": null,
+      "values": {
+        "entities": null,
+        "relationships": null,
+        "users": null,
+        "enterprise": null,
+        "reporting": null,
+        "graph": null
+      }
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "icon": "/icons/plan-enterprise.svg",
+      "summary": "For organizations that need advanced governance records and custom configuration.",
+      "price": "Custom",
+      "priceMonthly": null,
+      "priceYearly": null,
+      "values": {
+        "entities": null,
+        "relationships": null,
+        "users": null,
+        "enterprise": null,
+        "reporting": null,
+        "graph": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+.unsub,
+.unsub__result {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 36rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--sheet);
+}
+
+.unsub label {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 760;
+}
+
+.unsub__help {
+  color: var(--ink-muted);
+}
+
+.unsub input {
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+  border: var(--edge) solid var(--ink);
+  background: var(--paper);
+  font-family: var(--font-mono);
+}
+
+.unsub .button {
+  justify-self: start;
+}
+
+.unsub__status:empty {
+  display: none;
+}
+
+.unsub__status.is-error {
+  padding: 0.5rem 0.75rem;
+  background: var(--amber);
+  font-weight: 600;
+}
+
+.unsub__result.is-ok {
+  background: var(--mint);
+}

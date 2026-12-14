@@ -1,0 +1,144 @@
+.teams__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.teams__head .section-head {
+  margin-bottom: 0;
+}
+
+.teams__arrows {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* A sideways strip on wide screens, a plain stack on phones */
+.teams__strip {
+  display: flex;
+  gap: 2rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding: 3rem max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))) 2.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
+  overscroll-behavior-x: contain;
+  scrollbar-color: var(--ink) var(--mint-tint);
+}
+
+.sheet {
+  position: relative;
+  flex: 0 0 min(34rem, 80vw);
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+  scroll-snap-align: start;
+  padding: clamp(2rem, 4vw, 3rem);
+  background: var(--sheet);
+}
+
+.sheet__question {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--raspberry);
+}
+
+.sheet__title {
+  font-size: var(--step-3);
+  font-stretch: 85%;
+}
+
+.sheet__uses {
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+.sheet__uses .label {
+  margin-right: 0.4rem;
+  padding: 0.1rem 0.45rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.clip {
+  position: absolute;
+  top: -2.6rem;
+  left: 2.5rem;
+  width: 1.8rem;
+  height: auto;
+  rotate: -8deg;
+}
+
+.sheet--arch {
+  padding: clamp(5.5rem, 9vw, 7rem) clamp(2.5rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem);
+  border-radius: 20rem 20rem 0 0;
+  background: var(--mint);
+}
+
+.sheet--arch .clip {
+  left: 50%;
+  top: -2.8rem;
+}
+
+.sheet--tab {
+  margin-top: 1.4rem;
+  background: var(--sheet);
+}
+
+.sheet--tab::before {
+  content: '';
+  position: absolute;
+  top: calc(-1.3rem - var(--edge));
+  right: 2rem;
+  width: 9rem;
+  height: 1.3rem;
+  border: var(--edge) solid var(--ink);
+  border-bottom: 0;
+  background: var(--sheet);
+  clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.sheet--circle {
+  flex-basis: min(32rem, 80vw);
+  aspect-ratio: 1;
+  align-content: center;
+  padding: clamp(2.5rem, 6vw, 5rem);
+  border-radius: 50%;
+  background: var(--amber);
+}
+
+.sheet--circle .sheet__question {
+  color: var(--ink);
+}
+
+.sheet--circle .clip {
+  left: 22%;
+  top: 0.5rem;
+}
+
+@media (max-width: 767px) {
+  .teams__strip {
+    flex-direction: column;
+    gap: 3.5rem;
+    overflow: visible;
+    padding-inline: var(--gutter);
+    scroll-snap-type: none;
+  }
+
+  .sheet {
+    flex-basis: auto;
+  }
+
+  .sheet--circle {
+    aspect-ratio: auto;
+    border-radius: 10rem 10rem 10rem 10rem / 6rem 6rem 6rem 6rem;
+    padding: 3.5rem 2rem;
+  }
+
+  .teams__arrows {
+    display: none;
+  }
+}

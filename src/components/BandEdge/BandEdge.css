@@ -1,0 +1,16 @@
+.band-edge {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: clamp(28px, 4.5vw, 64px);
+  pointer-events: none;
+}
+
+.band-edge--top {
+  bottom: calc(100% - 1px);
+}
+
+.band-edge--bottom {
+  top: calc(100% - 1px);
+  z-index: 3;
+}

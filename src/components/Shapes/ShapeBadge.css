@@ -1,0 +1,52 @@
+.shape-badge {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 4.2rem;
+  aspect-ratio: 1;
+}
+
+.shape-badge--sm {
+  width: 2.4rem;
+}
+
+.shape-badge--lg {
+  width: clamp(4.5rem, 8vw, 6.5rem);
+}
+
+.shape-badge svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.shape-badge__text {
+  position: relative;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.shape-badge--lg .shape-badge__text {
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+}
+
+.shape-badge[data-colour='raspberry'] .shape-badge__text,
+.shape-badge[data-colour='ink'] .shape-badge__text {
+  color: var(--paper);
+}
+
+/* Numbers sit lower in triangles and arches, where the room is */
+.shape-badge--triangle .shape-badge__text {
+  transform: translateY(22%);
+}
+
+.shape-badge--half .shape-badge__text,
+.shape-badge--arch .shape-badge__text {
+  transform: translateY(18%);
+}

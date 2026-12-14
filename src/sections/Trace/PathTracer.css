@@ -1,0 +1,230 @@
+.tracer {
+  --owns: var(--raspberry);
+  --reports: var(--mint);
+  --supplies: var(--rust);
+  --documents: var(--amber);
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.tracer__controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.tracer__pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.3rem;
+}
+
+.tracer__pick label,
+.tracer__follow legend {
+  font-family: var(--font-mono);
+  font-size: var(--step-small);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Long entity names must not widen the card: the select shrinks and truncates. */
+.tracer select {
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.4rem 0.6rem;
+  border: var(--edge) solid var(--ink);
+  background: var(--paper);
+  font-weight: 600;
+}
+
+.tracer__swap {
+  justify-self: start;
+  padding: 0.3rem 0.9rem;
+  border: 2px solid var(--ink);
+  background: var(--mint);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.tracer__swap:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.tracer__follow {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 0.25rem 0 0;
+  padding: 0.75rem 0.9rem 0.9rem;
+  border: 2px dashed var(--ink);
+}
+
+.tracer__follow legend {
+  padding: 0 0.4rem;
+}
+
+.tracer__follow label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.tracer__follow input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--raspberry);
+}
+
+.tracer__swatch {
+  flex: none;
+  width: 1.5rem;
+  height: 0.65rem;
+  border: 2px solid var(--ink);
+  border-radius: 1rem;
+  background: var(--swatch);
+}
+
+.tracer [data-type='owns'] {
+  --swatch: var(--owns);
+}
+
+.tracer [data-type='reports'] {
+  --swatch: var(--reports);
+}
+
+.tracer [data-type='supplies'] {
+  --swatch: var(--supplies);
+}
+
+.tracer [data-type='documents'] {
+  --swatch: var(--documents);
+}
+
+.tracer__nojs {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.tracer__summary {
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0.8rem;
+  border: var(--edge) solid var(--ink);
+  background: var(--mint);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 700;
+}
+
+.tracer__summary.is-empty {
+  background: var(--amber);
+}
+
+.tracer__map {
+  width: 100%;
+  height: auto;
+}
+
+.tracer__ground {
+  fill: var(--mint-tint);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.tracer__faint {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.tracer__off {
+  opacity: 0.45;
+}
+
+.tracer__hop path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.tracer__hop-edge {
+  stroke: var(--ink);
+  stroke-width: 24;
+}
+
+.tracer__hop-colour {
+  stroke: var(--swatch);
+  stroke-width: 15;
+}
+
+.tracer__hop--owns {
+  --swatch: var(--owns);
+}
+
+.tracer__hop--reports {
+  --swatch: var(--reports);
+}
+
+.tracer__hop--supplies {
+  --swatch: var(--supplies);
+}
+
+.tracer__hop--documents {
+  --swatch: var(--documents);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tracer__hop path {
+    animation: ribbon-draw 450ms ease-out both;
+    animation-delay: calc(var(--i, 0) * 300ms);
+  }
+}
+
+.tracer__label {
+  fill: var(--ink);
+  font-size: 22px;
+  font-weight: 500;
+  paint-order: stroke;
+  stroke: var(--mint-tint);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+
+.tracer__hops {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tracer__hops li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.6rem;
+  padding: 0.4rem 0.6rem;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+}
+
+.tracer__step {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 860px) {
+  .tracer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

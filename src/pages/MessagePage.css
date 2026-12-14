@@ -1,0 +1,33 @@
+.message-page {
+  min-height: 75vh;
+  padding-top: calc(var(--header-h) + clamp(3rem, 8vw, 5rem));
+}
+
+.message-page__inner {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.message-page__sheet {
+  display: grid;
+  gap: 1rem;
+  max-width: 40rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: var(--sheet);
+}
+
+.message-page h1 {
+  font-size: var(--step-title);
+  font-stretch: 80%;
+}
+
+.message-page__body ul {
+  padding-left: 1.25rem;
+}
+
+@media (max-width: 560px) {
+  .message-page__inner {
+    flex-direction: column;
+  }
+}
