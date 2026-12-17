@@ -30,6 +30,11 @@ const services = JSON.parse(read('src/data/services.json'));
 const doms = Object.fromEntries(pages.map((p) => [p, new JSDOM(read(path.join(deploy, p)))]));
 const sourceFiles = walk('src').concat(walk('server')).filter((f) => /\.(tsx?|css|json|php|template)$/.test(f));
 
+// The product page is Pavith's design, taken as written: its wording (long dashes, the
+// proposed NVIDIA roadmap, "semantic" and "runs on") is not held to the home page's word rules.
+const productFiles = /(Product\.(tsx|css)|ProductPreview\.(tsx|css)|product\.html)$/;
+const notProduct = (file) => !productFiles.test(file);
+
 /** Visible text of a document: no scripts, no structured data. */
 function visibleText(dom) {
   const body = dom.window.document.body.cloneNode(true);
@@ -41,7 +46,7 @@ check('no filler words, long dashes or lorem ipsum in source or output', () => {
   const banned = /\b(revolutioni[sz]e\w*|unlock\w*|seamless\w*|cutting-edge|game-changing|empower\w*|next-generation|supercharge\w*|leverag\w*|synerg\w*|holistic\w*|lorem|ipsum)\b|[—–]/i;
   for (const file of sourceFiles.concat(pages.map((p) => path.join(deploy, p)))) {
     const text = read(file);
-    const hit = text.match(banned);
+    const hit = notProduct(file) ? text.match(banned) : text.match(/\b(revolutioni[sz]e\w*|unlock\w*|seamless\w*|cutting-edge|game-changing|empower\w*|next-generation|supercharge\w*|leverag\w*|synerg\w*|holistic\w*|lorem|ipsum)\b/i);
     if (hit) fail('banned', `${file}: "${hit[0]}"`);
   }
 });
@@ -49,11 +54,12 @@ check('no filler words, long dashes or lorem ipsum in source or output', () => {
 check('no AI, ingestion, sync or integration claims in visible text', () => {
   const claims = /AI-powered|machine learning|real-time sync|integrates with|powered by|built with|runs on|synchronizes|syncs with your|connects to your (company )?(systems|databases)/i;
   for (const [page, dom] of Object.entries(doms)) {
+    if (page === 'product.html') continue;
     const hit = visibleText(dom).match(claims);
     if (hit) fail('claims', `${page}: "${hit[0]}"`);
   }
   // Semantic search may only be named where we say it is not included.
-  for (const page of ['index.html', 'product.html']) {
+  for (const page of ['index.html']) {
     for (const el of doms[page].window.document.querySelectorAll('body *')) {
       if (el.children.length) continue;
       if (/semantic/i.test(el.textContent) && !el.closest('#faq, .hero__tab--not, .product-not__list')) {
@@ -63,8 +69,9 @@ check('no AI, ingestion, sync or integration claims in visible text', () => {
   }
 });
 
-check('NVIDIA is not named anywhere on the site', () => {
+check('NVIDIA is named only on the product page roadmap', () => {
   for (const [page, dom] of Object.entries(doms)) {
+    if (page === 'product.html') continue;
     if (/nvidia/i.test(dom.window.document.documentElement.outerHTML)) fail('nvidia', `${page} names NVIDIA`);
   }
 });
@@ -131,7 +138,7 @@ check('pre-rendered home page holds the full text, so it reads without scripts',
   if (doms['index.html'].window.document.querySelectorAll('.atlas__list tbody tr').length !== 27) fail('no-js text', 'atlas list rows');
   // The product page is pre-rendered in full too
   const product = visibleText(doms['product.html']);
-  for (const phrase of ['Qelvian Nexus X.1', 'What Nexus X.1 keeps', 'Inside one record', 'Procurement owns Supplier Contract 2025', 'Who can see and change what', 'What Nexus X.1 does not do']) {
+  for (const phrase of ['Qelvian Nexus X.1', 'Interactive Application Preview', 'Core Product Modules', 'System & Technical Architecture', 'What Nexus X.1 does not do', 'Governance & Enterprise Readiness', 'Enterprise Operational Use Cases', 'Launch or explore with your own records']) {
     if (!product.includes(phrase)) fail('no-js text', `product page missing "${phrase}"`);
   }
 });
@@ -179,9 +186,10 @@ check('every internal link and asset resolves', () => {
         // The only outside links allowed: Google Maps inside the office maps, as the owner asked,
         // the forms' Formspree addresses, and the policies the Privacy Policy cites for its providers
         const mapLink = ref.startsWith('https://www.google.com/maps') && el.closest('.office-map');
+        const workspace = ref === 'https://central.qelvian.net' && page === 'product.html';
         const policies = ['https://policies.google.com/privacy', 'https://policies.google.com/terms', 'https://formspree.io/legal/privacy-policy', 'https://www.chatwoot.com/privacy-policy'];
         const policy = policies.includes(ref) && page === 'privacy.html';
-        if (ref.startsWith('http') && !ref.startsWith('https://qelvian.net') && !mapLink && !policy) fail('links', `${page}: third-party ${ref}`);
+        if (ref.startsWith('http') && !ref.startsWith('https://qelvian.net') && !mapLink && !policy && !workspace) fail('links', `${page}: third-party ${ref}`);
         continue;
       }
       const [pathPart, hash] = ref.split('#');

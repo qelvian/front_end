@@ -4,6 +4,12 @@
   --amber: #D07000;
   --rust: #C55300;
   --mint: #96E5D1;
+  /* The product page roadmap band (Pavith's design): night blue with cool light text */
+  --night: #0f172a;
+  --night-raised: #1e293b;
+  --frost: #f8fafc;
+  --frost-soft: #e2e8f0;
+  --frost-muted: #cbd5e1;
 
   /* Dark plum ink for text and the dark bands. 38% raspberry (about 15% lightness) is the
      lightest mix that still passes 4.5:1 for small text on amber. */

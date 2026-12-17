@@ -138,12 +138,35 @@ test.describe('product page', () => {
     for (const id of ['how-it-works', 'trace', 'teams', 'governance', 'why', 'plans', 'faq', 'contact']) {
       await expect(page.locator(`#${id}`)).toHaveCount(0);
     }
-    await expect(page.getByText('Procurement owns Supplier Contract 2025')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Interactive Application Preview' })).toBeVisible();
+  });
+
+  test('Launch the Workspace opens central.qelvian.net in a new tab', async ({ page }) => {
+    await page.goto('/product');
+    const launch = page.getByRole('link', { name: 'Launch the Workspace' });
+    await expect(launch).toHaveCount(2);
+    for (const link of await launch.all()) {
+      await expect(link).toHaveAttribute('href', 'https://central.qelvian.net');
+      await expect(link).toHaveAttribute('target', '_blank');
+    }
+  });
+
+  test('Explore Architecture lands on the architecture section below the header', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/product');
+    await page.waitForLoadState('networkidle');
+    await page.getByRole('link', { name: 'Explore Architecture' }).click();
+    await expect(page).toHaveURL(/\/product#technical-architecture$/);
+    const header = await page.locator('.site-header').evaluate((el) => el.getBoundingClientRect().bottom);
+    await expect
+      .poll(() => page.locator('#technical-architecture').evaluate((el) => Math.round(el.getBoundingClientRect().top)))
+      .toBeGreaterThanOrEqual(Math.floor(header) - 1);
+    await expect(page.locator('#arch-title')).toBeInViewport();
   });
 
   test('its Talk to us button lands on the home contact form', async ({ page }) => {
     await page.goto('/product');
-    await page.locator('.product-head').getByRole('link', { name: 'Talk to us' }).click();
+    await page.locator('.product-next').getByRole('link', { name: 'Talk to us' }).click();
     await expect(page).toHaveURL(/\/#contact-form$/);
     await expect(page.locator('#contact-form')).toBeInViewport();
   });

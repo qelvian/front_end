@@ -3,29 +3,30 @@
 /* Lists here draw their own markers */
 .record__links,
 .record__history,
-.record__parts,
-.product-not__list {
+.product-not__list,
+.hero-schema__entities,
+.hero-schema__rels {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-/* Page head */
+/* Section 1: Page head */
 .product-head {
   padding-top: calc(var(--header-h) + clamp(3rem, 7vw, 5.5rem));
-  padding-bottom: clamp(4rem, 8vw, 6rem);
+  padding-bottom: clamp(5rem, 9vw, 7rem);
 }
 
 .product-head__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
   gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
 }
 
 .product-head__eyebrow {
   color: var(--mint);
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
 }
 
 .product-head__title {
@@ -34,7 +35,16 @@
   font-weight: 800;
   line-height: 0.92;
   letter-spacing: -0.025em;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.product-head__subhead {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 700;
+  color: var(--mint);
+  margin-bottom: 1rem;
+  max-width: 36rem;
 }
 
 .product-head__lede {
@@ -48,81 +58,63 @@
   margin-top: 2rem;
 }
 
-/* Five cut-out record shapes, scattered on the band */
-.product-head__shapes {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  justify-items: center;
-  align-items: end;
+/* Hero Visual: Illustrative Schema Preview Card */
+.hero-schema {
+  padding: 1.5rem;
+  background: var(--paper);
+  color: var(--ink);
 }
 
-.product-head__shapes .entity-icon {
-  width: 100%;
-  max-width: 7.5rem;
-  height: auto;
+.hero-schema__head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1.1rem;
+  border-bottom: var(--edge) solid var(--ink);
+  font-weight: 700;
 }
 
-.product-head__shapes .entity-icon:nth-child(1) {
-  rotate: -6deg;
-}
-
-.product-head__shapes .entity-icon:nth-child(2) {
-  rotate: 8deg;
-  translate: 0 1.5rem;
-}
-
-.product-head__shapes .entity-icon:nth-child(3) {
-  rotate: -3deg;
-}
-
-.product-head__shapes .entity-icon:nth-child(4) {
-  grid-column: 1 / span 2;
-  rotate: 4deg;
-  max-width: 9rem;
-}
-
-.product-head__shapes .entity-icon:nth-child(5) {
-  rotate: -9deg;
-  translate: 0 -1rem;
-}
-
-/* The moved "What Nexus X.1 keeps" section sits under an arch, not the home hero's atlas */
-.product-head + .keeps {
-  padding-top: clamp(6rem, 10vw, 8rem);
-}
-
-/* Inside one record */
-.record__grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  align-items: start;
-}
-
-.record__head {
-  grid-column: 1 / -1;
-}
-
-.record__sheet {
-  grid-column: 1 / span 7;
-  padding: clamp(1.25rem, 3vw, 2rem);
-  rotate: -0.6deg;
-}
-
-.record__sample {
-  margin-bottom: 1.25rem;
-  font-size: var(--step-small);
-}
-
-.record__sample .label {
-  display: inline-block;
-  padding: 0.1rem 0.45rem;
-  margin-right: 0.4rem;
+.hero-schema__badge {
+  padding: 0.12rem 0.45rem;
   background: var(--ink);
   color: var(--paper);
 }
 
+.hero-schema__group + .hero-schema__group {
+  margin-top: 1.25rem;
+}
+
+.hero-schema__group > .label {
+  margin-bottom: 0.6rem;
+  color: var(--ink-muted);
+}
+
+.hero-schema__entities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.hero-schema__entities li,
+.hero-schema__rels li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.65rem;
+  border: 2px solid var(--ink);
+  background: var(--sheet);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.hero-schema__rels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+/* Shared record styles used inside ProductPreview */
 .record__top {
   display: flex;
   align-items: center;
@@ -154,7 +146,7 @@
 .record__fields div {
   padding: 0.6rem 0.75rem;
   border: 2px solid var(--ink);
-  background: var(--paper);
+  background: var(--sheet);
 }
 
 .record__fields dt,
@@ -182,6 +174,7 @@
 
 .record__links li {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem;
   padding: 0.5rem 0.75rem;
@@ -212,65 +205,169 @@
   background: var(--amber);
 }
 
-.record__history {
-  display: grid;
-  gap: 0.4rem;
-  padding-left: 1rem;
-  border-left: var(--edge) solid var(--raspberry);
+/* Section 2 sits under the hero arch */
+.product-head + .product-preview {
+  padding-top: clamp(5rem, 9vw, 7rem);
 }
 
-.record__history li {
+/* Section 3: Core Product Modules */
+.modules-grid {
   display: grid;
-  grid-template-columns: 4rem minmax(0, 1fr);
-  align-items: baseline;
-}
-
-.record__when {
-  font-family: var(--font-mono);
-  font-size: var(--step-small);
-}
-
-/* The four parts, numbered beside the sheet */
-.record__parts {
-  grid-column: 9 / -1;
-  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
-  counter-reset: part;
-  padding-top: 1rem;
 }
 
-.record__parts li {
-  position: relative;
-  padding-left: 3.25rem;
-  counter-increment: part;
+.module-card {
+  padding: 1.5rem;
+  background: var(--paper);
 }
 
-.record__parts li::before {
-  content: counter(part);
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: grid;
+.module-card__num {
+  display: inline-grid;
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
-  border: var(--edge) solid var(--ink);
-  background: var(--paper);
+  margin-bottom: 1rem;
+  border: 2px solid var(--ink);
+  background: var(--amber);
   font-family: var(--font-mono);
-  font-weight: 500;
-  box-shadow: 3px 3px 0 var(--ink);
+  font-weight: 600;
 }
 
-.record__parts h3 {
+.module-card__title {
   font-size: var(--step-2);
-  font-stretch: 88%;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.6rem;
 }
 
-/* Who can see and change what: three strips, stepping in */
+/* Section 4: System & Technical Architecture */
+.arch-stack {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.arch-layer {
+  padding: 1.25rem 1.5rem;
+  background: var(--sheet);
+}
+
+.arch-layer--proposed {
+  background: var(--amber-tint);
+  border-style: dashed;
+}
+
+.arch-layer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.arch-layer__badge {
+  padding: 0.15rem 0.55rem;
+  border: 2px solid var(--ink);
+  background: var(--mint);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.arch-layer__badge.is-proposed {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.arch-layer__title {
+  font-size: var(--step-2);
+  margin-bottom: 0.35rem;
+}
+
+.arch-boundaries {
+  padding: 1.5rem;
+  background: var(--amber-tint);
+}
+
+.arch-boundaries__title {
+  font-size: var(--step-3);
+  margin-bottom: 1rem;
+}
+
+.product-not__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.product-not__list li {
+  position: relative;
+  padding: 0.9rem 1rem 0.9rem 2.75rem;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+}
+
+.product-not__list li::before {
+  content: '\00D7';
+  position: absolute;
+  left: 0.85rem;
+  top: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--raspberry);
+}
+
+/* Section 5: Technology Foundation — Proposed NVIDIA Showcase */
+.nvidia-banner {
+  padding: 1rem 1.25rem;
+  margin-bottom: 2rem;
+  background: var(--paper);
+}
+
+.nvidia-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.nvidia-card {
+  padding: 1.35rem;
+  background: var(--sheet);
+}
+
+.nvidia-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.nvidia-card__name {
+  font-size: var(--step-2);
+}
+
+.status-badge {
+  padding: 0.15rem 0.55rem;
+  border: 2px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.status-badge--proposed {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Section 6: Governance & Enterprise Readiness */
 .product-access__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
 }
@@ -292,7 +389,7 @@
 
 .product-access__row .label {
   flex: none;
-  min-width: 4.5rem;
+  min-width: 7.25rem;
   padding: 0.15rem 0.5rem;
   background: var(--ink);
   color: var(--paper);
@@ -300,58 +397,112 @@
 }
 
 .product-access__row--edit {
-  margin-left: clamp(1rem, 4vw, 3rem);
   background: var(--mint);
 }
 
-.product-access__row--relate {
-  margin-left: clamp(2rem, 8vw, 6rem);
-}
-
-/* What Nexus X.1 does not do */
-.product-not__grid {
+/* Section 7: Enterprise Operational Use Cases */
+.usecases-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: start;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
 }
 
-.product-not__list {
-  display: grid;
-  gap: 1rem;
+.usecase-card {
+  padding: 1.5rem;
+  background: var(--paper);
 }
 
-.product-not__list li {
-  position: relative;
-  padding: 0.9rem 1rem 0.9rem 3rem;
-  border: var(--edge) solid var(--ink);
-  background: var(--sheet);
-  font-size: var(--step-1);
-}
-
-.product-not__list li::before {
-  content: '\00D7';
-  position: absolute;
-  left: 0.9rem;
-  top: 0.55rem;
-  font-family: var(--font-display);
-  font-size: 1.8rem;
-  font-weight: 800;
-  line-height: 1;
+.usecase-card__role {
   color: var(--raspberry);
+  margin-bottom: 0.5rem;
 }
 
-.product-not__list li:nth-child(even) {
-  rotate: 0.8deg;
+.usecase-card__title {
+  font-size: var(--step-2);
+  margin-bottom: 0.6rem;
 }
 
-.product-not__list li:nth-child(odd) {
-  rotate: -0.5deg;
+/* Section 8: Advanced Technology Roadmap — Q3–Q4 Plan */
+.roadmap {
+  background: var(--night);
+  color: var(--frost);
 }
 
-.product-not__built {
-  grid-column: 2;
+.roadmap__eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--step-small);
+  letter-spacing: 0.06em;
+  color: var(--mint);
+  margin-bottom: 0.75rem;
+}
+
+.roadmap__title {
+  color: white;
+  max-width: none;
+}
+
+.roadmap__subtitle {
+  color: var(--frost-muted);
+  margin-top: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.roadmap__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.roadmap-card {
+  padding: 1.5rem;
+  border: 1.5px solid rgba(148, 163, 184, 0.45);
+  border-radius: 0.75rem;
+  background: var(--night-raised);
+}
+
+.roadmap-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.roadmap-card__num {
+  display: inline-grid;
+  place-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.35rem;
+  background: rgba(150, 229, 209, 0.16);
+  border: 1px solid rgba(150, 229, 209, 0.45);
+  color: var(--mint);
+  font-family: var(--font-mono);
+  font-size: var(--step-small);
   font-weight: 600;
+}
+
+.roadmap-card__badge {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.55);
+  background: rgba(15, 23, 42, 0.8);
+  color: var(--frost-soft);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.roadmap-card__title {
+  font-size: var(--step-2);
+  color: white;
+  margin-bottom: 0.6rem;
+}
+
+.roadmap-card__body {
+  color: var(--frost-muted);
+  font-size: 1rem;
+  line-height: 1.55;
 }
 
 /* Closing call */
@@ -363,38 +514,26 @@
   margin-top: 1rem;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .product-head__grid,
   .product-access__grid,
-  .product-not__grid {
+  .modules-grid,
+  .nvidia-grid,
+  .usecases-grid,
+  .product-not__list {
     grid-template-columns: minmax(0, 1fr);
   }
+}
 
-  .product-head__shapes {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    align-items: center;
-  }
-
-  .product-head__shapes .entity-icon:nth-child(4) {
-    grid-column: auto;
-  }
-
-  .product-head__shapes .entity-icon:nth-child(2),
-  .product-head__shapes .entity-icon:nth-child(5) {
-    translate: none;
-  }
-
-  .record__sheet,
-  .record__parts {
-    grid-column: 1 / -1;
-  }
-
-  .product-not__built {
-    grid-column: 1;
+@media (max-width: 768px) {
+  .roadmap__grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 560px) {
+  .hero-schema__entities,
+  .hero-schema__rels,
   .record__fields {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -402,10 +541,5 @@
   .product-access__row {
     flex-direction: column;
     gap: 0.5rem;
-  }
-
-  .product-access__row--edit,
-  .product-access__row--relate {
-    margin-left: 0;
   }
 }
