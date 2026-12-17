@@ -7,7 +7,6 @@ import { Client } from 'basic-ftp';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { Readable } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -112,9 +111,6 @@ export async function deploy({ env, sourceDir = source, dry = dryRun, log = cons
       if (!sizesByDir.has(dir)) sizesByDir.set(dir, await remoteSizes(client, dir));
       const remoteSize = sizesByDir.get(dir).get(path.posix.basename(remote));
       const hash = sha(local);
-      const guard = rel === 'api/private/.htaccess';
-      // The private folder's guard is only created, never replaced.
-      if (guard && remoteSize !== undefined) continue;
       if (manifest[rel] === hash && remoteSize === statSync(local).size) continue;
 
       uploaded.push(rel);
@@ -129,27 +125,11 @@ export async function deploy({ env, sourceDir = source, dry = dryRun, log = cons
       if (!dry) writeFileSync(manifestFile, JSON.stringify(manifest, null, 2));
     }
 
-    if (env.REMOTE_PRIVATE && !dry) await preparePrivateFolder(client, home, env.REMOTE_PRIVATE.replace(/\/+$/, ''), log);
   } finally {
     client.close();
   }
   log(uploaded.length ? `${uploaded.length} file(s) ${dry ? 'to upload' : 'uploaded'}.` : 'Nothing changed.');
   return uploaded;
-}
-
-/** Creates the private folder outside the document root, with a starter config only if none exists. */
-async function preparePrivateFolder(client, home, dir, log) {
-  await client.ensureDir(dir);
-  await client.cd(home);
-  const names = new Set((await client.list(dir)).map((f) => f.name));
-  if (!names.has('.htaccess')) {
-    await client.uploadFrom(Readable.from(['# Private data. Never served.\nRequire all denied\n']), `${dir}/.htaccess`);
-    log(`  created ${dir}/.htaccess`);
-  }
-  if (!names.has('config.php')) {
-    await client.uploadFrom(path.join(root, 'server', 'config.example.php'), `${dir}/config.php`);
-    log(`  created ${dir}/config.php from the example. Fill in notify_email and salt on the server.`);
-  }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

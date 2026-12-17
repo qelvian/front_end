@@ -3,9 +3,6 @@ import { prerender } from 'react-dom/static';
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router';
 import { App } from './App';
-import { MessagePage } from './pages/MessagePage';
-import { Header } from './components/Header/Header';
-import { Footer } from './components/Footer/Footer';
 
 export { routes } from './lib/routes';
 export { default as site } from './data/site.json';
@@ -33,18 +30,3 @@ export async function render(url: string): Promise<string> {
   return renderToString(page(url));
 }
 
-/** Static page the PHP handlers fill in when a form is posted without scripts. */
-export function renderMessageTemplate(): Promise<string> {
-  return toHtml(
-    <StaticRouter location="/api/message">
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
-      <Header />
-      <main id="main" tabIndex={-1}>
-        <MessagePage />
-      </main>
-      <Footer />
-    </StaticRouter>,
-  );
-}

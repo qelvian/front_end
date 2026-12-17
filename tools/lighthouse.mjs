@@ -16,7 +16,6 @@ const routes = [
   { path: '/product', noindex: false },
   { path: '/privacy', noindex: false },
   { path: '/terms', noindex: false },
-  { path: '/unsubscribe', noindex: true },
 ];
 const categories = ['performance', 'accessibility', 'best-practices', 'seo'];
 mkdirSync('docs/lighthouse', { recursive: true });
@@ -78,7 +77,7 @@ ${runs} runs in a fresh browser. Scores move a few points between runs on a busy
 | --- | --- | --- | --- | --- | --- |
 ${rows.join('\n')}
 
-/unsubscribe is marked noindex on purpose, so its SEO score is not held to 90.
+
 The 404 page answers with status ${missing.status}; Lighthouse does not score pages that return 404.
 `,
 );

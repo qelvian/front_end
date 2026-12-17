@@ -1,23 +1,13 @@
 // Screenshots of every section, form state and atlas state at 1440, 768 and 360 px,
 // written to docs/screenshots/<width>/. Builds nothing: run npm run build first.
-// Starts its own preview on port 4175 with a throwaway store, so the forms can be
-// posted many times without meeting the rate limit or touching storage/local.
+// Starts its own preview on port 4175. Google, Formspree and Chatwoot are answered by the
+// test stand-ins, so the forms can be shown in every state without sending anything.
 import { chromium } from '@playwright/test';
 import { spawn } from 'node:child_process';
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
-import path from 'node:path';
+import { mkdirSync, rmSync } from 'node:fs';
+import { stubOutside } from '../tests/e2e/outside.mjs';
 
-const store = path.resolve('tests/.tmp/shots-private');
-rmSync(store, { recursive: true, force: true });
-mkdirSync(store, { recursive: true });
-writeFileSync(
-  path.join(store, 'config.php'),
-  "<?php return ['salt' => 'screenshots', 'mail_mode' => 'log', 'rate_limit' => ['contact' => [1000, 600], 'newsletter' => [1000, 600], 'unsubscribe' => [1000, 600]]];",
-);
-const server = spawn('php', ['-S', '127.0.0.1:4175', '-t', 'dist', 'tools/router.php'], {
-  stdio: 'ignore',
-  env: { ...process.env, QELVIAN_PRIVATE_DIR: store },
-});
+const server = spawn('php', ['-S', '127.0.0.1:4175', '-t', 'dist', 'tools/router.php'], { stdio: 'ignore' });
 const base = 'http://127.0.0.1:4175';
 for (let i = 0; ; i++) {
   try {
@@ -49,6 +39,7 @@ for (const width of widths) {
   const dir = `${out}/${width}`;
   mkdirSync(dir, { recursive: true });
   const context = await browser.newContext({ viewport: { width, height: width < 768 ? 800 : 900 }, reducedMotion: 'reduce' });
+  await stubOutside(context);
   const page = await context.newPage();
   const shot = (name, target = page) => target.screenshot({ path: `${dir}/${name}.png` });
   const home = async (hash = '') => {
@@ -119,6 +110,7 @@ for (const width of widths) {
   await sheet.getByLabel('Organization').fill('Example Org');
   await sheet.getByLabel('Message').fill('We would like to map our departments and contracts.');
   await sheet.getByRole('checkbox').check();
+  await sheet.getByRole('button', { name: 'I am not a robot' }).click();
   await sheet.screenshot({ path: `${dir}/form-contact-3-filled-plan-preselected.png` });
   await sheet.getByRole('button', { name: 'Send message' }).click();
   await page.getByRole('heading', { name: 'Message received' }).waitFor();
@@ -131,13 +123,10 @@ for (const width of widths) {
   await news.getByRole('button', { name: 'Subscribe' }).click();
   await news.screenshot({ path: `${dir}/form-newsletter-1-invalid.png` });
   await news.getByLabel(/Newsletter/).fill(email);
+  await news.getByRole('button', { name: 'I am not a robot' }).click();
   await news.getByRole('button', { name: 'Subscribe' }).click();
   await news.getByText('is on the list').waitFor();
   await news.screenshot({ path: `${dir}/form-newsletter-2-success.png` });
-  await news.getByLabel(/Newsletter/).fill(email);
-  await news.getByRole('button', { name: 'Subscribe' }).click();
-  await news.getByText('already on the list').waitFor();
-  await news.screenshot({ path: `${dir}/form-newsletter-3-duplicate.png` });
 
   // Menu sheet on narrower screens
   if (width < 1101) {
@@ -147,17 +136,11 @@ for (const width of widths) {
   }
 
   // Other pages
-  for (const [name, route] of [['page-product', '/product'], ['page-privacy', '/privacy'], ['page-terms', '/terms'], ['page-unsubscribe', '/unsubscribe'], ['page-404', '/no-such-page']]) {
+  for (const [name, route] of [['page-product', '/product'], ['page-privacy', '/privacy'], ['page-terms', '/terms'], ['page-404', '/no-such-page']]) {
     await page.goto(base + route);
     await page.waitForLoadState('networkidle');
     await fullShot(page, `${dir}/${name}.png`);
   }
-  await page.goto(`${base}/unsubscribe?token=${'c'.repeat(32)}`);
-  await page.getByLabel('Unsubscribe code').waitFor();
-  await page.waitForFunction(() => document.querySelector('#unsub-token')?.value.length === 32);
-  await page.getByRole('button', { name: 'Unsubscribe me' }).click();
-  await page.locator('#unsub-status').getByText('could not find').waitFor();
-  await page.locator('.unsub').screenshot({ path: `${dir}/form-unsubscribe-unknown-code.png` });
 
   // Without JavaScript
   const noJs = await browser.newContext({ viewport: { width, height: 900 }, javaScriptEnabled: false });

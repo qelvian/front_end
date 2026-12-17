@@ -65,3 +65,8 @@
   height: 1px;
   overflow: hidden;
 }
+
+/* Room between the email row and Google's robot box */
+.newsletter .recaptcha {
+  margin-top: 0.75rem;
+}

@@ -10,7 +10,7 @@ All editable facts live in `src/data/`. After any change run `npm run build` and
 - `offices`: one entry per legal entity. Empty fields (for example `region`) are simply left out of the address.
 - `social`: blank. No social links are shown until real ones exist.
 
-The owner notification email for the contact form is **not** set here. It lives only in the server's private `config.php` (see DEPLOY.md).
+Form messages are delivered by Formspree to the email set in the Formspree dashboard. The Formspree form addresses, the reCAPTCHA site key and the Chatwoot website token are in `src/data/services.json`. The reCAPTCHA secret key is never stored in this project; it goes only into Formspree's form settings (see DEPLOY.md).
 
 ## Product page: `src/pages/Product.tsx`
 

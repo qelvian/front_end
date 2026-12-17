@@ -1,0 +1,12 @@
+/* Google draws a 304 x 78 box; the space is kept so the form does not jump when it arrives. */
+.recaptcha__box {
+  min-height: 78px;
+}
+
+/* Very narrow phones: shrink the box rather than let it overflow. */
+@media (max-width: 359px) {
+  .recaptcha__box {
+    transform: scale(0.88);
+    transform-origin: 0 0;
+  }
+}

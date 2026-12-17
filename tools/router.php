@@ -49,14 +49,14 @@ foreach ($blocked as $pattern) {
 }
 
 if ($uri === '/index.html') redirect('/');
-if (preg_match('#^/(product|privacy|terms|unsubscribe)\.html$#', $uri, $m)) redirect('/' . $m[1]);
-if (preg_match('#^/(product|privacy|terms|unsubscribe)/?$#', $uri, $m)) send_page("$root/{$m[1]}.html");
+if (preg_match('#^/(product|privacy|terms)\.html$#', $uri, $m)) redirect('/' . $m[1]);
+if (preg_match('#^/(product|privacy|terms)/?$#', $uri, $m)) send_page("$root/{$m[1]}.html");
 if ($uri === '/404' || $uri === '/404.html') not_found($root);
 if ($uri === '/') send_page("$root/index.html");
 
 $path = realpath($root . $uri);
 if ($path && str_starts_with($path, realpath($root)) && is_file($path)) {
-    if (str_ends_with($path, '.php') && !preg_match('#^/api/[a-z-]+\.php$#', $uri)) not_found($root);
+    if (str_ends_with($path, '.php')) not_found($root);
     if (str_ends_with($path, '.woff2')) header('Content-Type: font/woff2');
     if (str_ends_with($path, '.webmanifest')) header('Content-Type: application/manifest+json');
     return false;

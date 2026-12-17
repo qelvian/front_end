@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import plansData from '../../data/plans.json';
-import { emailPattern, postForm } from '../../lib/forms';
+import services from '../../data/services.json';
+import { emailPattern, sendForm } from '../../lib/forms';
+import { Recaptcha, type RecaptchaHandle } from '../Recaptcha/Recaptcha';
 import { usePlanChoice } from '../../lib/planChoice';
 import './ContactForm.css';
 
-type Errors = Partial<Record<'name' | 'email' | 'organization' | 'plan' | 'message' | 'consent', string>>;
+type Errors = Partial<Record<'name' | 'email' | 'organization' | 'plan' | 'message' | 'consent' | 'captcha', string>>;
 type Status = { state: 'idle' | 'sending' } | { state: 'sent'; message: string } | { state: 'failed'; message: string };
 
-function validate(data: FormData): Errors {
+function validate(data: FormData, captchaToken: string): Errors {
   const errors: Errors = {};
   const value = (key: string) => String(data.get(key) ?? '').trim();
   if (!value('name')) errors.name = 'Enter your full name.';
@@ -15,6 +17,7 @@ function validate(data: FormData): Errors {
   if (!value('organization')) errors.organization = 'Enter the name of your organization.';
   if (value('message').length < 10) errors.message = 'Tell us a little more, at least 10 characters.';
   if (data.get('consent') !== 'yes') errors.consent = 'Tick the box so we may store your details to reply.';
+  if (!captchaToken) errors.captcha = 'Tick the "I\'m not a robot" box before sending.';
   return errors;
 }
 
@@ -25,6 +28,7 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>({ state: 'idle' });
   const formRef = useRef<HTMLFormElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
+  const captcha = useRef<RecaptchaHandle>(null);
 
   // A plan chosen in the Plans section arrives here preselected.
   useEffect(() => setPlanValue(plan), [plan]);
@@ -37,16 +41,24 @@ export function ContactForm() {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
-    const found = validate(data);
+    const token = captcha.current?.token() ?? '';
+    const found = validate(data, token);
     setErrors(found);
     const first = Object.keys(found)[0];
     if (first) {
-      form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      if (first !== 'captcha') form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       setStatus({ state: 'idle' });
       return;
     }
     setStatus({ state: 'sending' });
-    const result = await postForm(form.action, data);
+    data.set('g-recaptcha-response', token);
+    const name = String(data.get('name') ?? '').trim();
+    const result = await sendForm(
+      services.forms.contact,
+      data,
+      `Thanks, ${name}. Your message is on its way to our team, and we will reply to you by email.`,
+    );
+    captcha.current?.reset();
     if (result.ok) {
       setStatus({ state: 'sent', message: result.message });
       form.reset();
@@ -79,7 +91,7 @@ export function ContactForm() {
     ) : null;
 
   return (
-    <form ref={formRef} className="contact-form" action="/api/contact.php" method="post" noValidate onSubmit={onSubmit}>
+    <form ref={formRef} className="contact-form" action={services.forms.contact} method="post" noValidate onSubmit={onSubmit}>
       <div className="field">
         <label htmlFor="contact-name">Name</label>
         <input id="contact-name" name="name" type="text" autoComplete="name" required maxLength={120}
@@ -120,9 +132,10 @@ export function ContactForm() {
           aria-invalid={errors.message ? true : undefined} aria-describedby={describe('message')} />
         {errorLine('message')}
       </div>
+      <input type="hidden" name="_subject" value="New message from the qelvian.net contact form" />
       <div className="hp" aria-hidden="true">
         <label htmlFor="contact-company-site">Leave this field empty</label>
-        <input id="contact-company-site" name="company_site" type="text" tabIndex={-1} autoComplete="off" />
+        <input id="contact-company-site" name="_gotcha" type="text" tabIndex={-1} autoComplete="off" />
       </div>
       <div className="field field--wide field--check">
         <input id="contact-consent" name="consent" type="checkbox" value="yes" required
@@ -131,6 +144,9 @@ export function ContactForm() {
           I agree that Qelvian stores these details to reply to me. See the <a href="/privacy">Privacy Policy</a>.
         </label>
         {errorLine('consent')}
+      </div>
+      <div className="field field--wide">
+        <Recaptcha ref={captcha} id="contact-captcha-error" error={errors.captcha} />
       </div>
       <div className="field--wide contact-form__actions">
         <button className="button" type="submit" disabled={status.state === 'sending'}>

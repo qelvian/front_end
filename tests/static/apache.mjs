@@ -1,6 +1,6 @@
 // Serves dist/ with a real Apache 2.4 and the generated .htaccess, then checks routing,
 // status codes, private paths, headers and the https and www redirects.
-// Needs Apache with mod_rewrite, mod_headers and mod_php (for example XAMPP).
+// Needs Apache with mod_rewrite and mod_headers (for example XAMPP).
 //   node tests/static/apache.mjs [path to httpd.exe]
 import { spawn } from 'node:child_process';
 import { request } from 'node:http';
@@ -13,16 +13,13 @@ if (!existsSync(httpd)) {
   process.exit(0);
 }
 const apacheRoot = path.dirname(path.dirname(httpd)).replace(/\\/g, '/');
-const phpDir = path.join(apacheRoot, '..', 'php').replace(/\\/g, '/');
 const docRoot = path.resolve('dist').replace(/\\/g, '/');
 const tmp = path.resolve('tests/.tmp/apache').replace(/\\/g, '/');
-const privateDir = `${tmp}/private`;
 const port = 8088;
 const base = `http://127.0.0.1:${port}`;
 
 rmSync(tmp, { recursive: true, force: true });
-mkdirSync(privateDir, { recursive: true });
-writeFileSync(`${privateDir}/config.php`, "<?php return ['salt' => 'apache-test', 'mail_mode' => 'log', 'notify_email' => 'owner@example.test'];");
+mkdirSync(tmp, { recursive: true });
 const modules = ['access_compat', 'alias', 'authz_core', 'authz_host', 'dir', 'env', 'headers', 'log_config', 'mime', 'rewrite', 'setenvif'];
 writeFileSync(
   `${tmp}/httpd.conf`,
@@ -30,16 +27,11 @@ writeFileSync(
 Listen 127.0.0.1:${port}
 ServerName 127.0.0.1
 ${modules.map((m) => `LoadModule ${m}_module modules/mod_${m}.so`).join('\n')}
-LoadFile "${phpDir}/php8ts.dll"
-LoadModule php_module "${phpDir}/php8apache2_4.dll"
-PHPIniDir "${phpDir}"
-AddType application/x-httpd-php .php
 TypesConfig conf/mime.types
 PidFile "${tmp}/httpd.pid"
 ErrorLog "${tmp}/error.log"
 LogLevel warn
 DocumentRoot "${docRoot}"
-SetEnv QELVIAN_PRIVATE_DIR "${privateDir}"
 <Directory "${docRoot}">
   AllowOverride All
   Require all granted
@@ -84,7 +76,7 @@ function get(p, headers = viaTls, { method = 'GET', body } = {}) {
 try {
   if (!ready) throw new Error(`Apache did not start: ${readFileSync(`${tmp}/error.log`, 'utf8')}`);
 
-  for (const [p, h1] of [['/', 'See who owns'], ['/privacy', 'Privacy Policy'], ['/terms', 'Terms and Conditions'], ['/unsubscribe', 'Unsubscribe']]) {
+  for (const [p, h1] of [['/', 'See who owns'], ['/privacy', 'Privacy Policy'], ['/terms', 'Terms and Conditions']]) {
     const res = await get(p);
     const body = await res.text();
     report(res.status === 200 && body.includes(h1), `${p} serves its pre-rendered page (${res.status})`);
@@ -126,13 +118,14 @@ try {
     report(res.status !== 200 && !body.includes('<?php'), `${p} is not served (${res.status})`);
   }
 
-  const form = new URLSearchParams({ name: 'Apache Test', email: 'a@example.test', organization: 'Org', message: 'Testing under Apache.', consent: 'yes' });
-  const post = await get('/api/contact.php', { ...viaTls, Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' }, { method: 'POST', body: form });
-  const answer = await post.json().catch(() => ({}));
-  report(post.status === 200 && answer.ok === true, `contact handler runs under Apache (${post.status})`);
-  report(existsSync(`${privateDir}/store/submissions.json`), 'submission stored in the private folder');
-  const other = await get('/api/other.php');
-  report(other.status !== 200, `other PHP files in api are refused (${other.status})`);
+  const csp = page.headers.get('content-security-policy') ?? '';
+  for (const source of ['https://formspree.io', 'https://www.gstatic.com', 'https://app.chatwoot.com', 'wss://app.chatwoot.com']) {
+    report(csp.includes(source), `the security policy allows ${source}`);
+  }
+  for (const p of ['/unsubscribe', '/api/contact.php']) {
+    const res = await get(p);
+    report(res.status === 404, `${p} is gone (${res.status})`);
+  }
 } catch (error) {
   report(false, error.message);
 } finally {

@@ -22,7 +22,7 @@ const validator = new HtmlValidate({
   },
 });
 
-const files = ['index.html', 'product.html', 'privacy.html', 'terms.html', 'unsubscribe.html', '404.html', 'api/templates/message.html'];
+const files = ['index.html', 'product.html', 'privacy.html', 'terms.html', '404.html'];
 let problems = 0;
 for (const file of files) {
   const html = readFileSync(`dist/${file}`, 'utf8');

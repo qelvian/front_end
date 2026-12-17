@@ -7,8 +7,8 @@ export function Terms() {
     <LegalPage
       title="Terms and Conditions"
       shape="square"
-      updated="14 December 2026"
-      intro="The terms for using qelvian.net, its contact form and its newsletter."
+      updated="16 December 2026"
+      intro="The terms for using qelvian.net, its contact form, its newsletter and its chat."
     >
       <h2>1. Introduction</h2>
       <p>Please read these terms and conditions carefully before using Our Service.</p>
@@ -97,11 +97,15 @@ export function Terms() {
         the Qelvian Application is governed only by the customer agreement that applies to it.
       </p>
 
-      <h2>5. Contact Form and Newsletter</h2>
+      <h2>5. Contact Form, Newsletter and Chat</h2>
       <p>
-        When You use the contact form or sign up for the newsletter, You agree to give accurate information and to use
-        these forms only for genuine enquiries. You must not send unlawful, abusive or misleading content, or content You
-        do not have the right to share. We may limit how often the forms can be sent from one connection.
+        When You use the contact form, sign up for the newsletter or write to Us in the chat window, You agree to give
+        accurate information and to use these only for genuine enquiries. You must not send unlawful, abusive or
+        misleading content, or content You do not have the right to share.
+      </p>
+      <p>
+        The contact form and the newsletter form are protected by Google reCAPTCHA, and Google's Privacy Policy and Terms
+        of Service apply to it. The forms are delivered to Us by Formspree, and the chat is run by Chatwoot.
       </p>
       <p>
         You may unsubscribe from the newsletter at any time. How We handle the information You send is described in Our{' '}

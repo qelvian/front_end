@@ -1,0 +1,13 @@
+{
+  "forms": {
+    "contact": "https://formspree.io/f/xnpvzvao",
+    "newsletter": "https://formspree.io/f/xaejbjwk"
+  },
+  "recaptcha": {
+    "siteKey": "6LeuNUkuAAAAAD4d3kLydKKOGBz7xUIXQg19Evky"
+  },
+  "chatwoot": {
+    "baseUrl": "https://app.chatwoot.com",
+    "websiteToken": "2ZfthbyVa2rfFtUukwXhEJkX"
+  }
+}

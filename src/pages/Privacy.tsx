@@ -10,7 +10,7 @@ export function Privacy() {
     <LegalPage
       title="Privacy Policy"
       shape="circle"
-      updated="14 December 2026"
+      updated="16 December 2026"
       intro="How Qelvian collects, uses and protects the information You give Us through this Website."
     >
       <h2>1. Introduction</h2>
@@ -103,9 +103,9 @@ export function Privacy() {
           Contact form: Your name, work email address, organization, the plan You are interested in (if You choose one),
           Your message, the date and time You sent it, and Your confirmation that We may store these details to reply.
         </li>
+        <li>Newsletter sign up in the footer: Your email address and the date You signed up.</li>
         <li>
-          Newsletter sign up in the footer: Your email address, the date You signed up, and a random code that lets You
-          unsubscribe.
+          Chat window: the messages You write in the chat, and any name or email address You choose to give there.
         </li>
         <li>Emails and phone calls: Your email address or phone number, and anything You choose to tell Us.</li>
       </ul>
@@ -116,21 +116,30 @@ export function Privacy() {
         to run and secure the Website.
       </p>
       <p>
-        To protect the contact form and the newsletter form from spam and abuse, the Website keeps a one-way scrambled
-        version of Your IP address for up to 24 hours, to count how often the forms are sent. It cannot be turned back
-        into Your IP address.
+        To protect the contact form and the newsletter form from spam and abuse, they use Google reCAPTCHA. When You use
+        it, Google receives Your IP address and information about Your Device and browser, which it uses to tell people
+        from automated programs.
       </p>
       <h3>Tracking Technologies and Cookies</h3>
       <p>
-        The Website itself does not set Cookies, and We do not use analytics, session replay or advertising tools on the
-        Website. Because the Website stores nothing in Your browser, it has no cookie banner. The only third-party content
-        is:
+        The Website's own pages do not set Cookies, and We do not use analytics, session replay or advertising tools on the
+        Website. The third-party services below may store Cookies or similar data in Your browser:
       </p>
       <ul>
         <li>
           <strong>Google Maps (Contact section).</strong> Type: embedded maps, which may use Cookies and similar
           technologies. Administered by: Google. Purpose: shows where Our offices are. The maps load when You scroll near
           the Contact section. When they load, Google receives Your IP address and may set Cookies.
+        </li>
+        <li>
+          <strong>Google reCAPTCHA (contact form and newsletter form).</strong> Type: spam protection, which may use
+          Cookies. Administered by: Google. Purpose: checks that a form is sent by a person. It loads when You scroll near
+          a form.
+        </li>
+        <li>
+          <strong>Chatwoot (chat button on every page).</strong> Type: Cookies and local storage. Administered by:
+          Chatwoot. Purpose: keeps Your chat conversation open as You move between pages and come back later. It loads
+          shortly after a page opens.
         </li>
       </ul>
       <p>
@@ -142,14 +151,14 @@ export function Privacy() {
       <p>The Company may use Personal Data for the following purposes:</p>
       <ul>
         <li>
-          <strong>To manage Your requests:</strong> to read and reply to messages You send through the contact form, by
-          email or by phone, including requests for a demo. Legal basis: Your request and consent, Our legitimate
+          <strong>To manage Your requests:</strong> to read and reply to messages You send through the contact form, the
+          chat window, by email or by phone, including requests for a demo. Legal basis: Your request and consent, Our legitimate
           interest in answering enquiries, or steps taken at Your request before entering into a contract.
         </li>
         <li>
           <strong>To send the newsletter:</strong> to send occasional news about Qelvian to the email address You signed
-          up with. Legal basis: Your consent. You may unsubscribe at any time by using the unsubscribe link in any
-          newsletter email, on the <Link to="/unsubscribe">unsubscribe page</Link> of the Website, or by contacting Us.
+          up with. Legal basis: Your consent. You may unsubscribe at any time by replying to any newsletter email or by
+          contacting Us.
         </li>
         <li>
           <strong>To provide and maintain Our Service:</strong> to run the Website, keep it secure, and prevent spam and
@@ -169,7 +178,8 @@ export function Privacy() {
       <ul>
         <li>
           <strong>With Service Providers:</strong> the providers listed under "Detailed Information on the Processing of
-          Your Personal Data" below, which host the Website, store form submissions and deliver emails on Our behalf.
+          Your Personal Data" below, which host the Website, receive and store form submissions and chat messages, protect the forms from spam,
+          and deliver emails on Our behalf.
         </li>
         <li>
           <strong>With Affiliates:</strong> between {lk.legalName} and {us.legalName}, so that the right team can answer
@@ -193,15 +203,13 @@ export function Privacy() {
         anonymize data sooner when it is no longer needed.
       </p>
       <ul>
-        <li>
-          Contact form messages: up to 24 months after they arrive. They are then deleted automatically.
-        </li>
+        <li>Contact form messages: up to 24 months after they arrive.</li>
+        <li>Chat conversations: up to 24 months after Your last message.</li>
         <li>Emails and phone calls: up to 24 months after Our last exchange with You.</li>
         <li>
-          Newsletter sign ups: until You unsubscribe. When You unsubscribe, Your email address is deleted from the list
-          straight away.
+          Newsletter sign ups: until You unsubscribe. When You ask to unsubscribe, We delete Your email address from the
+          list.
         </li>
-        <li>Spam protection data: the scrambled IP address is kept for up to 24 hours.</li>
         <li>
           Server logs: up to 24 months, for security monitoring and troubleshooting, or for a shorter period set by Our
           hosting provider.
@@ -277,8 +285,8 @@ export function Privacy() {
       <p>
         The security of Your Personal Data is important to Us, but remember that no method of transmission over the
         Internet, or method of electronic storage, is 100% secure. While We strive to use commercially reasonable means to
-        protect Your Personal Data, such as sending form submissions over encrypted connections, keeping stored
-        submissions in a private folder that cannot be reached from the web, and limiting who can access them, We cannot
+        protect Your Personal Data, such as sending form submissions and chat messages over encrypted connections
+        and limiting who can access them, We cannot
         guarantee its absolute security.
       </p>
 
@@ -286,12 +294,36 @@ export function Privacy() {
       <p>The Service Providers We use may have access to Your Personal Data only to perform their tasks on Our behalf.</p>
       <ul>
         <li>
-          <strong>Website hosting.</strong> Our hosting provider stores the Website files, the contact form messages and
-          newsletter sign ups, the spam protection data and the server logs.
+          <strong>Website hosting.</strong> Our hosting provider stores the Website files and the server logs.
+        </li>
+        <li>
+          <strong>Formspree.</strong> Formspree receives what You send through the contact form and the newsletter form,
+          stores it in Our Formspree account and emails it to Our team. Formspree's Privacy Policy:{' '}
+          <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener noreferrer">
+            https://formspree.io/legal/privacy-policy
+          </a>
+        </li>
+        <li>
+          <strong>Google reCAPTCHA.</strong> Google reCAPTCHA checks that the forms are sent by people. Google receives Your
+          IP address and information about Your Device and browser. Google's Privacy Policy:{' '}
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+            https://policies.google.com/privacy
+          </a>{' '}
+          and Terms of Service:{' '}
+          <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">
+            https://policies.google.com/terms
+          </a>
+        </li>
+        <li>
+          <strong>Chatwoot.</strong> Chatwoot runs the chat window and stores the conversations, and any name or email
+          address You give there, in Our Chatwoot account. Chatwoot's Privacy Policy:{' '}
+          <a href="https://www.chatwoot.com/privacy-policy" target="_blank" rel="noopener noreferrer">
+            https://www.chatwoot.com/privacy-policy
+          </a>
         </li>
         <li>
           <strong>Email.</strong> Our email provider stores and delivers messages sent to and from
-          {site.email ? ` ${site.email}` : ' Us'}. A copy of each contact form message is emailed to Our team.
+          {site.email ? ` ${site.email}` : ' Us'}. Contact form messages and newsletter sign ups are emailed to Our team.
         </li>
         <li>
           <strong>Google Maps.</strong> Google Maps shows Our office locations in the Contact section. When the maps load,
@@ -317,7 +349,8 @@ export function Privacy() {
 
       <h2>12. Links to Other Websites</h2>
       <p>
-        Our Service may contain links to other websites that are not operated by Us, including Google Maps. If You click
+        Our Service may contain links to other websites that are not operated by Us, including Google Maps, Google,
+        Formspree and Chatwoot. If You click
         on a third-party link, You will be directed to that third party's site. We strongly advise You to review the
         Privacy Policy of every site You visit.
       </p>

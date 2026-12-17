@@ -25,7 +25,8 @@ const read = (file) => readFileSync(file, 'utf8');
 const deploy = 'dist';
 if (!existsSync(deploy)) throw new Error('Run npm run build first');
 
-const pages = ['index.html', 'product.html', 'privacy.html', 'terms.html', 'unsubscribe.html', '404.html'];
+const pages = ['index.html', 'product.html', 'privacy.html', 'terms.html', '404.html'];
+const services = JSON.parse(read('src/data/services.json'));
 const doms = Object.fromEntries(pages.map((p) => [p, new JSDOM(read(path.join(deploy, p)))]));
 const sourceFiles = walk('src').concat(walk('server')).filter((f) => /\.(tsx?|css|json|php|template)$/.test(f));
 
@@ -137,7 +138,7 @@ check('pre-rendered home page holds the full text, so it reads without scripts',
 
 check('the newsletter field appears exactly once on every page', () => {
   for (const [page, dom] of Object.entries(doms)) {
-    const count = dom.window.document.querySelectorAll('form[action="/api/newsletter.php"]').length;
+    const count = dom.window.document.querySelectorAll(`form[action="${services.forms.newsletter}"]`).length;
     if (count !== 1) fail('newsletter', `${page} has ${count}`);
   }
 });
@@ -168,7 +169,7 @@ check('grammar: no "1 hops", "1 relationships" and the like', () => {
 });
 
 check('every internal link and asset resolves', () => {
-  const routes = { '/': 'index.html', '/product': 'product.html', '/privacy': 'privacy.html', '/terms': 'terms.html', '/unsubscribe': 'unsubscribe.html' };
+  const routes = { '/': 'index.html', '/product': 'product.html', '/privacy': 'privacy.html', '/terms': 'terms.html' };
   for (const [page, dom] of Object.entries(doms)) {
     const doc = dom.window.document;
     const ids = (file) => new Set([...doms[file].window.document.querySelectorAll('[id]')].map((el) => el.id));
@@ -176,10 +177,11 @@ check('every internal link and asset resolves', () => {
       const ref = el.getAttribute('href') ?? el.getAttribute('src');
       if (/^(https?:|mailto:|tel:)/.test(ref)) {
         // The only outside links allowed: Google Maps inside the office maps, as the owner asked,
-        // and Google's privacy policy, which the Privacy Policy cites for the maps
+        // the forms' Formspree addresses, and the policies the Privacy Policy cites for its providers
         const mapLink = ref.startsWith('https://www.google.com/maps') && el.closest('.office-map');
-        const googlePolicy = ref === 'https://policies.google.com/privacy' && page === 'privacy.html';
-        if (ref.startsWith('http') && !ref.startsWith('https://qelvian.net') && !mapLink && !googlePolicy) fail('links', `${page}: third-party ${ref}`);
+        const policies = ['https://policies.google.com/privacy', 'https://policies.google.com/terms', 'https://formspree.io/legal/privacy-policy', 'https://www.chatwoot.com/privacy-policy'];
+        const policy = policies.includes(ref) && page === 'privacy.html';
+        if (ref.startsWith('http') && !ref.startsWith('https://qelvian.net') && !mapLink && !policy) fail('links', `${page}: third-party ${ref}`);
         continue;
       }
       const [pathPart, hash] = ref.split('#');

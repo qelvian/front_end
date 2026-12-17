@@ -8,7 +8,6 @@
     "build": "node tools/build.mjs",
     "serve": "node tools/serve.mjs",
     "test": "vitest run",
-    "test:php": "php tests/php/run.php",
     "test:static": "node tests/static/run-all.mjs",
     "test:e2e": "playwright test",
     "contrast": "node tests/static/contrast.mjs",

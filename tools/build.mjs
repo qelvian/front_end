@@ -2,7 +2,7 @@
 // then stage a clean dist/ folder that mirrors the server's document root.
 import { build } from 'vite';
 import { createHash } from 'node:crypto';
-import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { cp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -38,12 +38,6 @@ async function main() {
       .replace('<!--app-html-->', appHtml);
     await writeFile(path.join(out, route.file), html);
   }
-
-  await writeMessageTemplate(template, server);
-  await cp(path.join(root, 'server', 'api'), path.join(out, 'api'), {
-    recursive: true,
-    filter: (src) => !/[\\/]private[\\/].+/.test(path.relative(root, src)) || src.endsWith('.htaccess'),
-  });
 
   await writeHtaccess(template);
   await writeSitemap(server);
@@ -124,20 +118,6 @@ function faqData(faq) {
       acceptedAnswer: { '@type': 'Answer', text: item.answer },
     })),
   };
-}
-
-async function writeMessageTemplate(template, server) {
-  // No scripts: the page is sent by PHP at a URL the client router does not know.
-  const body = await server.renderMessageTemplate();
-  const html = template
-    .replace(/<script>document[^<]*<\/script>\s*/, '')
-    .replace(/<script type="module"[^>]*><\/script>\s*/g, '')
-    .replace(/<link rel="modulepreload"[^>]*>\s*/g, '')
-    .replace(/<link rel="manifest"[^>]*>\s*/, '')
-    .replace('<!--app-head-->', '<title>%%TITLE%% | Qelvian</title>\n    <meta name="robots" content="noindex" />')
-    .replace('<!--app-html-->', body);
-  await mkdir(path.join(out, 'api', 'templates'), { recursive: true });
-  await writeFile(path.join(out, 'api', 'templates', 'message.html'), html);
 }
 
 async function writeHtaccess(template) {

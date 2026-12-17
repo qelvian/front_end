@@ -27,20 +27,13 @@ export const routes: RouteMeta[] = [
     file: 'privacy.html',
     title: 'Privacy Policy | Qelvian',
     description:
-      'What the Qelvian website collects through its contact form and newsletter, how long we keep it, your rights and how to contact us.',
+      'What the Qelvian website collects through its contact form, newsletter and chat, who helps us process it, how long we keep it, your rights and how to contact us.',
   },
   {
     path: '/terms',
     file: 'terms.html',
     title: 'Terms and Conditions | Qelvian',
-    description: 'The terms for using the qelvian.net website, its contact form and its newsletter.',
-  },
-  {
-    path: '/unsubscribe',
-    file: 'unsubscribe.html',
-    title: 'Unsubscribe from the newsletter | Qelvian',
-    description: 'Remove your address from the Qelvian newsletter list.',
-    noindex: true,
+    description: 'The terms for using the qelvian.net website, its contact form, its newsletter and its chat.',
   },
   {
     path: '/404',

@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Runs against the built dist/ folder through PHP, so the real form handlers answer.
+// Runs against the built dist/ folder through PHP's built-in server and tools/router.php.
 // Build first: npm run build
 const widths = [360, 390, 768, 1024, 1440];
 
@@ -22,13 +22,12 @@ export default defineConfig({
       hasTouch: width < 768,
     },
   })),
-  globalSetup: './tests/e2e/global-setup.ts',
   webServer: {
     command: 'node tools/serve.mjs',
     url: 'http://127.0.0.1:4174/',
     reuseExistingServer: false,
     stdout: 'ignore',
     stderr: 'ignore',
-    env: { PORT: '4174', QELVIAN_PRIVATE_DIR: 'tests/.tmp/e2e-private' },
+    env: { PORT: '4174' },
   },
 });

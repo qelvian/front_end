@@ -45,7 +45,6 @@ const env = {
   FTP_PASSWORD: password,
   FTP_SECURE: 'false',
   REMOTE_ROOT: 'public_html',
-  REMOTE_PRIVATE: 'qelvian-private',
 };
 const logs = [];
 const log = (line) => logs.push(line);
@@ -59,8 +58,6 @@ try {
   check('the private store is untouched', read('public_html/api/private/store/submissions.json') === 'KEEP-SUBMISSIONS');
   check('the server config.php is untouched', read('public_html/api/private/config.php') === 'KEEP-CONFIG');
   check('the private folder config is untouched', read('qelvian-private/config.php') === 'KEEP-OUTSIDE-CONFIG');
-  check('the private folder gets its deny-all guard', read('qelvian-private/.htaccess').includes('Require all denied'));
-  check('the api/private guard is created', existsSync(path.join(remote, 'public_html/api/private/.htaccess')));
   check('no config.php, .env or store file is uploaded', !existsSync(path.join(remote, 'public_html/config.php')) && !existsSync(path.join(remote, 'public_html/.env')) && !existsSync(path.join(remote, 'public_html/api/private/store/subscribers.json')));
   check('nothing is deleted', read('public_html/old-file.txt') === 'should stay');
 

@@ -1,14 +1,11 @@
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
+import services from '../../src/data/services.json' with { type: 'json' };
 import { expect, hasSideNav, isPhone, openHome, test } from './fixtures';
 
-const store = (file: string) =>
-  JSON.parse(readFileSync(path.resolve('tests/.tmp/e2e-private/store', file), 'utf8'));
 const unique = (label: string) => `${label}-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.test`;
 
 test.describe('pages', () => {
-  for (const route of ['/', '/product', '/privacy', '/terms', '/unsubscribe']) {
+  for (const route of ['/', '/product', '/privacy', '/terms']) {
     test(`${route} loads at the top with one h1 and no sideways scroll`, async ({ page }) => {
       const response = await page.goto(route);
       expect(response?.status()).toBe(200);
@@ -37,12 +34,12 @@ test.describe('pages', () => {
     await openHome(page);
     await expect(page.locator('#testimonials')).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'Testimonials' })).toHaveCount(0);
-    await expect(page.locator('form[action="/api/newsletter.php"]')).toHaveCount(1);
+    await expect(page.locator(`form[action="${services.forms.newsletter}"]`)).toHaveCount(1);
   });
 
   test('no serious or critical accessibility issues', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    for (const route of ['/', '/product', '/privacy', '/terms', '/unsubscribe']) {
+    for (const route of ['/', '/product', '/privacy', '/terms']) {
       await page.goto(route);
       await page.waitForLoadState('networkidle');
       await page.evaluate(() => document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-in')));
@@ -155,10 +152,8 @@ test.describe('product page', () => {
 test.describe('office maps', () => {
   test('each office shows its Google map with the page, plus a link to Google Maps', async ({ page }) => {
     const google: string[] = [];
-    await page.route(/google\.com/, (route) => {
-      google.push(route.request().url());
-      return route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>map</title>' });
-    });
+    // Counts the map requests only; the shared stand-ins still answer them.
+    page.on('request', (req) => req.url().includes('/maps') && google.push(req.url()));
     await openHome(page);
     const maps = page.locator('.office-map');
     await expect(maps).toHaveCount(2);
@@ -280,7 +275,9 @@ test.describe('sections', () => {
 });
 
 test.describe('forms', () => {
-  test('contact form shows errors, then real success once stored', async ({ page }) => {
+  test('contact form shows errors, asks for the robot check, then sends to Formspree', async ({ page }) => {
+    const posts: string[] = [];
+    page.on('request', (req) => req.url() === services.forms.contact && posts.push(req.postData() ?? ''));
     await openHome(page, '#contact-form');
     const form = page.locator('.contact-form');
     await form.getByRole('button', { name: 'Send message' }).click();
@@ -295,42 +292,60 @@ test.describe('forms', () => {
     await form.getByLabel('Message').fill('Testing the contact form end to end.');
     await form.getByRole('checkbox').check();
     await form.getByRole('button', { name: 'Send message' }).click();
+    await expect(form.getByText('Tick the "I\'m not a robot" box before sending.')).toBeVisible();
+    expect(posts).toHaveLength(0);
+
+    await form.getByRole('button', { name: 'I am not a robot' }).click();
+    await form.getByRole('button', { name: 'Send message' }).click();
     await expect(page.getByRole('heading', { name: 'Message received' })).toBeVisible();
-    await expect(page.getByText(`we will reply to ${email}`)).toBeVisible();
-    expect(store('submissions.json').some((s: { email: string; plan: string }) => s.email === email && s.plan === 'starter')).toBe(true);
+    await expect(page.getByText('Thanks, Playwright Person.')).toBeVisible();
+    expect(posts).toHaveLength(1);
+    for (const field of [email, 'starter', 'Test Org', 'e2e-token', 'New message from the qelvian.net contact form']) {
+      expect(posts[0]).toContain(field);
+    }
   });
 
-  test('newsletter subscribes, refuses duplicates, and the unsubscribe page works', async ({ page }) => {
+  test('a refused robot check keeps what was typed and says why', async ({ page }) => {
+    await page.route(services.forms.contact, (route) =>
+      route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ errors: [{ code: 'RECAPTCHA_FAILED', message: 'reCAPTCHA failed' }] }) }),
+    );
+    await openHome(page, '#contact-form');
+    const form = page.locator('.contact-form');
+    await form.getByLabel('Name').fill('Playwright Person');
+    await form.getByLabel('Work email').fill(unique('refused'));
+    await form.getByLabel('Organization').fill('Test Org');
+    await form.getByLabel('Message').fill('Testing a refused robot check.');
+    await form.getByRole('checkbox').check();
+    await form.getByRole('button', { name: 'I am not a robot' }).click();
+    await form.getByRole('button', { name: 'Send message' }).click();
+    await expect(form.locator('.contact-form__status')).toContainText('The robot check did not go through');
+    await expect(form.getByLabel('Name')).toHaveValue('Playwright Person');
+    await expect(form.getByRole('button', { name: 'I am not a robot' })).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  test('newsletter checks the address and the robot box, then subscribes', async ({ page }) => {
     await openHome(page);
-    const field = page.getByLabel(/Newsletter/);
+    const news = page.locator('.newsletter');
+    const field = news.getByLabel(/Newsletter/);
     const email = unique('reader');
 
     await field.fill('not-an-email');
-    await page.getByRole('button', { name: 'Subscribe' }).click();
+    await news.getByRole('button', { name: 'Subscribe' }).click();
     await expect(page.locator('#newsletter-status')).toHaveText('Enter an email address like name@example.com.');
 
     await field.fill(email);
-    await page.getByRole('button', { name: 'Subscribe' }).click();
+    await news.getByRole('button', { name: 'Subscribe' }).click();
+    await expect(news.getByText('Tick the "I\'m not a robot" box first.')).toBeVisible();
+
+    await news.getByRole('button', { name: 'I am not a robot' }).click();
+    await news.getByRole('button', { name: 'Subscribe' }).click();
     await expect(page.locator('#newsletter-status')).toContainText(`${email} is on the list`);
-
-    await field.fill(email);
-    await page.getByRole('button', { name: 'Subscribe' }).click();
-    await expect(page.locator('#newsletter-status')).toContainText('already on the list');
-
-    const token = store('subscribers.json')[email.toLowerCase()].token;
-    await page.goto(`/unsubscribe?token=${token}`);
-    await expect(page.getByLabel('Unsubscribe code')).toHaveValue(token);
-    await page.getByRole('button', { name: 'Unsubscribe me' }).click();
-    await expect(page.getByRole('heading', { name: 'You are unsubscribed' })).toBeVisible();
-    expect(store('subscribers.json')[email.toLowerCase()]).toBeUndefined();
+    await expect(field).toHaveValue('');
   });
 
-  test('unsubscribe reports an unknown code', async ({ page }) => {
-    await page.goto(`/unsubscribe?token=${'b'.repeat(32)}`);
-    // The code is filled in by the page script once it has started
-    await expect(page.getByLabel('Unsubscribe code')).toHaveValue('b'.repeat(32));
-    await page.getByRole('button', { name: 'Unsubscribe me' }).click();
-    await expect(page.locator('#unsub-status')).toContainText('could not find that subscription');
+  test('the Chatwoot chat starts once the page is idle', async ({ page }) => {
+    await openHome(page);
+    await expect(page.locator('html')).toHaveAttribute('data-chat', 'ready');
   });
 });
 
@@ -351,12 +366,10 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('.reveal').first()).toBeVisible();
   });
 
-  test('newsletter falls back to a normal post with a real answer', async ({ page }) => {
+  test('both forms fall back to a normal post to Formspree', async ({ page }) => {
     await page.goto('/');
-    const email = unique('nojs');
-    await page.getByLabel(/Newsletter/).fill(email);
-    await page.getByRole('button', { name: 'Subscribe' }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Subscribed');
-    await expect(page.getByText(`${email} is on the list`)).toBeVisible();
+    await expect(page.locator('.contact-form')).toHaveAttribute('action', services.forms.contact);
+    await expect(page.locator('.newsletter')).toHaveAttribute('action', services.forms.newsletter);
+    await expect(page.locator('.newsletter')).toHaveAttribute('method', 'post');
   });
 });
